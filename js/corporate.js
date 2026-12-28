@@ -83,5 +83,53 @@
     const observer = new ResizeObserver(schedule);
     observer.observe(track);
     update();
+
+    if (carousel.hasAttribute('data-auto-rotate')) {
+      const rotation = carousel.querySelector('[data-rotation]');
+      let paused = false;
+      let hovered = false;
+      let visible = false;
+      let timer;
+      function stopTimer() {
+        window.clearTimeout(timer);
+      }
+      function syncRotation() {
+        stopTimer();
+        const rotating = !paused && !reducedMotion.matches;
+        rotation.disabled = reducedMotion.matches;
+        rotation.textContent = reducedMotion.matches ? 'Movimiento reducido' : (paused ? 'Activar movimiento' : 'Pausar movimiento');
+        status.setAttribute('aria-live', rotating ? 'off' : 'polite');
+        if (!rotating || hovered || !visible || document.hidden) return;
+        timer = window.setTimeout(function () {
+          const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 3;
+          go(atEnd ? 0 : active + 1);
+          syncRotation();
+        }, 4000);
+      }
+      function pauseForInteraction(event) {
+        if (event && event.target === rotation) return;
+        paused = true;
+        syncRotation();
+      }
+      rotation.addEventListener('click', function () {
+        paused = !paused;
+        syncRotation();
+      });
+      carousel.addEventListener('mouseenter', function () { hovered = true; syncRotation(); });
+      carousel.addEventListener('mouseleave', function () { hovered = false; syncRotation(); });
+      carousel.addEventListener('focusin', pauseForInteraction);
+      previous.addEventListener('click', pauseForInteraction);
+      next.addEventListener('click', pauseForInteraction);
+      track.addEventListener('pointerdown', pauseForInteraction, { passive: true });
+      track.addEventListener('wheel', pauseForInteraction, { passive: true });
+      reducedMotion.addEventListener('change', syncRotation);
+      document.addEventListener('visibilitychange', syncRotation);
+      const visibility = new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        syncRotation();
+      }, { threshold: 0.25 });
+      visibility.observe(carousel);
+      syncRotation();
+    }
   });
 })();

@@ -38,7 +38,10 @@ principal conserva el diseño carbón y dorado y enlaza esta alternativa en el p
 
 - Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
 - Navegación con botones, flechas del teclado, Inicio/Fin y desplazamiento táctil.
-  No hay reproducción automática. Se respeta el movimiento reducido.
+  El carrusel de empresas muestra primero Minsait, NTT DATA y SERBATIC, después
+  los proyectos. Avanza automáticamente cada cuatro segundos con control de pausa;
+  se detiene al interactuar, al pasar el puntero o al quedar fuera de pantalla.
+  El movimiento reducido lo desactiva. Portada y tecnologías se recorren manualmente.
 - Los logos enlazan a la experiencia correspondiente. Se distingue empresa de
   proyecto; las marcas originales mantienen colores y proporciones. Las fuentes
   están documentadas en `assets/companies/SOURCES.md`.

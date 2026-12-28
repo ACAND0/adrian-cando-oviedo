@@ -29,16 +29,16 @@ const hero = `<section class="hero corporate-hero" id="sobre" aria-labelledby="h
 const companyData = [
   ['minsait', 'Minsait · Grupo Indra', 'Empresa · Etapa actual', 'trayectoria-minsait'],
   ['ntt-data', 'NTT DATA', 'Empresa · Desarrollo y análisis', 'trayectoria-adif-desarrollo'],
+  ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial'],
   ['repsol', 'Repsol', 'Proyecto · Estrategia ECM', 'caso-repsol'],
   ['ferrovial', 'Ferrovial', 'Proyecto · Exportación documental', 'caso-ferrovial'],
   ['acciona', 'ACCIONA', 'Proyecto · Aplicaciones D2', 'caso-acciona'],
-  ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial'],
   ['mapfre', 'MAPFRE', 'Proyecto · Aplicaciones Java', 'etapas-anteriores']
 ];
-const companies = `<section class="companies-section content-width" data-carousel aria-labelledby="companies-title" aria-roledescription="carrusel">
+const companies = `<section class="companies-section content-width" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
   <div class="rail-heading"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div>${controls('company-track', 'Empresas')}</div>
   <div class="company-track carousel-track" id="company-track" tabindex="0" aria-label="Empresas y proyectos; desplázate para ver todos los logos">${companyData.map(([id, name, relation, target]) => `<a class="company-slide" data-slide href="#${target}"><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${relation}</span></a>`).join('')}</div>
-  <p class="rail-note">Etapas en Minsait, NTT DATA y SERBATIC; proyectos para las organizaciones indicadas.</p>
+  <div class="rail-footer"><p class="rail-note">Etapas en Minsait, NTT DATA y SERBATIC; proyectos para las organizaciones indicadas.</p><button class="carousel-rotation" data-rotation type="button" aria-controls="company-track">Pausar movimiento</button></div>
 </section>`;
 let technologies = section('tecnologias');
 technologies = technologies.replace('<section ', '<section data-carousel ')
