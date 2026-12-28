@@ -36,7 +36,8 @@ const companyData = [
 function companySlide([id, name, relation, target]) {
   const tag = target ? 'a' : 'div';
   const href = target ? ` href="#${target}"` : '';
-  return `<${tag} class="company-slide" data-slide${href}><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${relation}</span></${tag}>`;
+  const [type, description] = relation.split(' · ');
+  return `<${tag} class="company-slide" data-slide${href}><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${type}<br>${description}</span></${tag}>`;
 }
 const companies = `<section class="companies-section" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
   <div class="rail-heading content-width"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div></div>

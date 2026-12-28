@@ -23,7 +23,7 @@ async function main() {
     assert.equal(await page.locator('.technology-slide[data-slide]').count(), 8);
     assert.equal(await page.locator('.company-slide[data-slide]').count(), 8);
     assert.deepEqual(await page.locator('.company-slide[data-slide] img').evaluateAll(images => images.slice(0, 3).map(image => image.alt)), ['Minsait · Grupo Indra', 'NTT DATA', 'SERBATIC']);
-    assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto · Desarrollo y mantenimiento/);
+    assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto\s+Desarrollo y mantenimiento/);
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
     assert.equal(new Set(ids).size, ids.length, 'Loop copies must preserve unique IDs');
     assert.equal(await page.locator('[data-carousel-copy]:not([inert]), [data-carousel-copy]:not([aria-hidden="true"])').count(), 0);
