@@ -30,6 +30,38 @@ presenta nombre, cargo y enlaces directos al trabajo y al contacto profesional.
 
 ## Archivos
 
+### Alternativa corporativa
+
+`corporativo.html` presenta una versión adicional inspirada en la composición
+de OpenText: blanco, azul, cabecera corporativa y bloques amplios. La página
+principal conserva el diseño carbón y dorado y enlaza esta alternativa en el pie.
+
+- Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
+- Navegación con botones, flechas del teclado, Inicio/Fin y desplazamiento táctil.
+  No hay reproducción automática. Se respeta el movimiento reducido.
+- Los logos enlazan a la experiencia correspondiente. Se distingue empresa de
+  proyecto; las marcas originales mantienen colores y proporciones. Las fuentes
+  están documentadas en `assets/companies/SOURCES.md`.
+- La fotografía conserva el recorte original y el fondo pizarra en CSS.
+- `scripts/build-corporate.cjs` genera el HTML a partir del contenido de
+  `index.html`; ejecutarlo tras actualizar trabajos, trayectoria o formación.
+- `css/corporate.css` y `js/corporate.js` definen la presentación y los carruseles.
+  Se reutilizan los estilos base y las interacciones del portfolio original.
+- `assets/brand/corporate.html`, `assets/og-corporate.png` y
+  `assets/favicon-corporate.svg` contienen la identidad de esta alternativa.
+
+Comprobación de contenido conservado, carruseles, navegación, imágenes y móvil:
+
+```sh
+node scripts/build-corporate.cjs
+node scripts/check-corporate.cjs
+```
+
+La alternativa se publica en
+https://acand0.github.io/adrian-cando-oviedo/corporativo.html
+
+### Portfolio original
+
 - `index.html`: contenido completo y metadatos.
 - `css/styles.css`: composición responsive, foco, movimiento reducido e impresión.
 - `js/main.js`: mapa accesible, enlaces directos, navegación activa y diálogo de imágenes.

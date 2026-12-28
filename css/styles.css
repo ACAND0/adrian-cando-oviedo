@@ -221,6 +221,7 @@ details[open] > summary span { transform: rotate(45deg); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 30px; }
 .site-footer p, .site-footer > a:last-child { color: var(--soft); font-size: 12px; }
 .site-footer > a:last-child { padding-block: 12px; }
+.site-footer .alternative-link { color: var(--accent); font-size: 13px; text-decoration: underline; padding-block: 12px; }
 
 .project-dialog { color: var(--text); background: var(--panel); border: 1px solid #545d50; border-radius: 10px; width: min(1200px, calc(100% - 32px)); max-height: calc(100svh - 40px); padding: 22px; }
 .project-dialog::backdrop { background: #080a09e8; }
