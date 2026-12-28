@@ -125,9 +125,10 @@ async function main() {
       assert.ok(normalDistance > 5, id + ' must move continuously');
       await track.hover();
       await moving.waitForTimeout(300);
-      const fastStart = await track.evaluate(el => el.scrollLeft);
+      const hoverStart = await track.evaluate(el => el.scrollLeft);
       await moving.waitForTimeout(600);
-      assert.ok(await track.evaluate(el => el.scrollLeft) - fastStart > normalDistance * 2, 'Hover must accelerate ' + id);
+      const hoverDistance = await track.evaluate(el => el.scrollLeft) - hoverStart;
+      assert.ok(hoverDistance > normalDistance * 0.6 && hoverDistance < normalDistance * 1.5, 'Hover must keep a constant speed: ' + id);
       await moving.mouse.move(1, 1);
       await track.focus();
       let still = await track.evaluate(el => el.scrollLeft);
@@ -164,7 +165,7 @@ async function main() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.screenshot({ path: path.join(root, 'outputs/corporate-mobile.png'), animations: 'disabled' });
     assert.deepEqual(errors, []);
-    console.log('PASS: content margins and fading edges through 4K, hover acceleration, seamless infinite loops, INDRA project, automatic hero, keyboard/focus pause, reduced motion, logos, preserved content, modal and no-JS.');
+    console.log('PASS: constant speed with and without hover, content margins and fades through 4K, seamless loops, INDRA project, automatic hero, keyboard/focus pause, reduced motion, logos, preserved content, modal and no-JS.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

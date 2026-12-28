@@ -41,8 +41,7 @@ versión anterior en `v1.html`, que permite regresar al perfil principal.
 - La portada avanza automáticamente cada 6,5 segundos. Empresas y tecnologías
   se desplazan de forma continua en bucle, alineadas con los márgenes del contenido
   y con un degradado hacia blanco en ambos extremos, sin botones de carrusel.
-  Se muestran más elementos y el puntero acelera la
-  cinta de forma progresiva para recorrerlos rápidamente.
+  Las cintas mantienen una velocidad constante, también al pasar el puntero.
   Las empresas aparecen antes de los proyectos: Minsait, NTT DATA y SERBATIC.
   El foco, la interacción táctil o salir de pantalla pausan las cintas. La portada
   también se pausa con el puntero. Se puede recorrer con flechas, Inicio/Fin y gestos; Espacio permite

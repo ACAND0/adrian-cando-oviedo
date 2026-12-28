@@ -62,7 +62,7 @@ html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', 
 html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow"><\/use><\/svg>/g, '');
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
 html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=fade-margins-4">');
-html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=wide-loop-3" defer></script>');
+html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=constant-speed-5" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');

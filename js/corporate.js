@@ -16,7 +16,7 @@
     status.setAttribute('role', 'status');
     status.textContent = hero
       ? 'Movimiento automático. Se pausa al pasar el puntero o al enfocar. Usa las flechas, Inicio y Fin para recorrerlo; Espacio para pausar.'
-      : 'Cinta infinita. Pasa el puntero para acelerar. Enfoca la cinta para detenerla; usa flechas, Inicio y Fin para recorrerla y Espacio para pausar.';
+      : 'Cinta infinita a velocidad constante. Enfoca la cinta para detenerla; usa flechas, Inicio y Fin para recorrerla y Espacio para pausar.';
     carousel.appendChild(status);
     track.setAttribute('aria-describedby', status.id);
     let active = 0;
@@ -31,7 +31,6 @@
     let lastTime = 0;
     let position = 0;
     let loopWidth = 0;
-    let speed = 0.042;
     const copies = [];
 
     function offset(slide) {
@@ -96,9 +95,7 @@
     function tick(time) {
       const elapsed = lastTime ? Math.min(time - lastTime, 64) : 0;
       lastTime = time;
-      const targetSpeed = hovered ? 0.2 : 0.042;
-      speed += (targetSpeed - speed) * Math.min(elapsed / 240, 1);
-      position += elapsed * speed;
+      position += elapsed * 0.042;
       if (loopWidth > 0) position %= loopWidth;
       track.scrollLeft = position;
       frame = requestAnimationFrame(tick);
@@ -149,8 +146,10 @@
       }, 0);
       if (closest !== active) selectHero(closest);
     }, { passive: true });
-    track.addEventListener('mouseenter', function () { hovered = true; syncMotion(); });
-    track.addEventListener('mouseleave', function () { hovered = false; syncMotion(); });
+    if (hero) {
+      track.addEventListener('mouseenter', function () { hovered = true; syncMotion(); });
+      track.addEventListener('mouseleave', function () { hovered = false; syncMotion(); });
+    }
     carousel.addEventListener('focusin', function (event) {
       focused = true;
       syncMotion();
