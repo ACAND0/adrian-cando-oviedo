@@ -39,8 +39,9 @@ versión anterior en `v1.html`, que permite regresar al perfil principal.
 
 - Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
 - La portada avanza automáticamente cada 6,5 segundos. Empresas y tecnologías
-  se desplazan de forma continua en bucle a todo el ancho de la pantalla,
-  sin botones de carrusel. Se muestran más elementos y el puntero acelera la
+  se desplazan de forma continua en bucle, alineadas con los márgenes del contenido
+  y con un degradado hacia blanco en ambos extremos, sin botones de carrusel.
+  Se muestran más elementos y el puntero acelera la
   cinta de forma progresiva para recorrerlos rápidamente.
   Las empresas aparecen antes de los proyectos: Minsait, NTT DATA y SERBATIC.
   El foco, la interacción táctil o salir de pantalla pausan las cintas. La portada

@@ -78,9 +78,13 @@ async function main() {
           const box = el.getBoundingClientRect();
           const copy = el.querySelector('[data-carousel-copy]');
           const cycle = copy.getBoundingClientRect().left - box.left + el.scrollLeft;
-          return { width: box.width, viewport: innerWidth, cycle, max: el.scrollWidth - el.clientWidth };
+          const style = getComputedStyle(el);
+          const expected = Math.min(parseFloat(style.getPropertyValue('--content')), innerWidth - 2 * parseFloat(style.getPropertyValue('--gutter')));
+          return { width: box.width, left: box.left, viewport: innerWidth, expected, mask: style.maskImage, cycle, max: el.scrollWidth - el.clientWidth };
         });
-        assert.ok(Math.abs(coverage.width - coverage.viewport) < 2, id + ' must span the viewport at ' + width);
+        assert.ok(Math.abs(coverage.width - coverage.expected) < 2, id + ' must align with the content margins at ' + width);
+        assert.ok(Math.abs(coverage.left - (coverage.viewport - coverage.width) / 2) < 2, id + ' must stay centered');
+        assert.match(coverage.mask, /linear-gradient/, id + ' must fade into the white page at both edges');
         assert.ok(coverage.max > coverage.cycle, id + ' needs enough repeated artwork for a complete loop at ' + width);
       }
     }
@@ -160,7 +164,7 @@ async function main() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.screenshot({ path: path.join(root, 'outputs/corporate-mobile.png'), animations: 'disabled' });
     assert.deepEqual(errors, []);
-    console.log('PASS: full-width infinite logo rails through 4K, hover acceleration, seamless wrap, INDRA project, automatic hero, keyboard/focus pause, reduced motion, logos, preserved content, modal and no-JS.');
+    console.log('PASS: content margins and fading edges through 4K, hover acceleration, seamless infinite loops, INDRA project, automatic hero, keyboard/focus pause, reduced motion, logos, preserved content, modal and no-JS.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -103,6 +103,14 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .skill-art .skill-config > img { width: 58px; height: 58px; }
 .skill-grid > div > span:last-child { font-size: .875rem; color: #263d5e; }
 .has-js .company-track, .has-js .skill-grid.carousel-track { scroll-snap-type: none; scroll-behavior: auto; }
+.company-track, .skill-grid.carousel-track {
+  width: calc(100% - var(--gutter) * 2);
+  max-width: var(--content);
+  margin-inline: auto;
+  --edge-fade: clamp(20px, 3vw, 44px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+}
 [data-carousel-copy] { pointer-events: none; }
 .skill-tags { margin-top: 20px; }
 .skill-tags > span { color: #475b78; font-size: .8125rem; }
@@ -297,6 +305,7 @@ details > summary { font-size: .9375rem; color: #214774; }
   .hero-inner { display: block; }
   .hero-slide { flex-basis: 100%; }
   .carousel-track { overflow: visible; flex-wrap: wrap; }
+  .company-track, .skill-grid.carousel-track { width: 100%; -webkit-mask-image: none; mask-image: none; }
   [data-slide][inert] { display: none; }
   .case-list { display: block; }
   .case-study:first-child { background: #fff; color: #111; }
