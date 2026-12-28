@@ -21,8 +21,9 @@ async function main() {
     assert.equal(await page.locator('.case-study').count(), 6);
     assert.equal(await page.locator('.career-item').count(), 6);
     assert.equal(await page.locator('.technology-slide[data-slide]').count(), 8);
-    assert.equal(await page.locator('.company-slide[data-slide]').count(), 7);
+    assert.equal(await page.locator('.company-slide[data-slide]').count(), 8);
     assert.deepEqual(await page.locator('.company-slide[data-slide] img').evaluateAll(images => images.slice(0, 3).map(image => image.alt)), ['Minsait · Grupo Indra', 'NTT DATA', 'SERBATIC']);
+    assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto · Desarrollo y mantenimiento/);
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
     assert.equal(new Set(ids).size, ids.length, 'Loop copies must preserve unique IDs');
     assert.equal(await page.locator('[data-carousel-copy]:not([inert]), [data-carousel-copy]:not([aria-hidden="true"])').count(), 0);
@@ -68,10 +69,23 @@ async function main() {
     assert.equal(await page.locator('dialog').evaluate(el => el.open), true);
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.activeElement.matches('.project-preview')), true);
-    for (const width of [320, 360, 390, 600, 768, 800, 1024, 1440, 1920]) {
+    for (const width of [320, 360, 390, 600, 768, 800, 1024, 1440, 1920, 2560, 3840]) {
       await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'Overflow at ' + width);
+      for (const id of ['company-track', 'technology-track']) {
+        const coverage = await page.locator('#' + id).evaluate(el => {
+          const box = el.getBoundingClientRect();
+          const copy = el.querySelector('[data-carousel-copy]');
+          const cycle = copy.getBoundingClientRect().left - box.left + el.scrollLeft;
+          return { width: box.width, viewport: innerWidth, cycle, max: el.scrollWidth - el.clientWidth };
+        });
+        assert.ok(Math.abs(coverage.width - coverage.viewport) < 2, id + ' must span the viewport at ' + width);
+        assert.ok(coverage.max > coverage.cycle, id + ' needs enough repeated artwork for a complete loop at ' + width);
+      }
     }
+    const expandedIDs = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
+    assert.equal(new Set(expandedIDs).size, expandedIDs.length, 'Extra wide loops must retain unique SVG IDs');
     await page.locator('.company-logo img, .skill-art img').evaluateAll(async images => Promise.all(images.map(image => {
       image.loading = 'eager'; return image.decode();
     })));
@@ -103,19 +117,27 @@ async function main() {
       await moving.waitForFunction(id => document.getElementById(id).closest('[data-carousel]').dataset.moving === 'true', id);
       const before = await track.evaluate(el => el.scrollLeft);
       await moving.waitForTimeout(600);
-      assert.ok(Math.abs(await track.evaluate(el => el.scrollLeft) - before) > 5, id + ' must move continuously');
+      const normalDistance = Math.abs(await track.evaluate(el => el.scrollLeft) - before);
+      assert.ok(normalDistance > 5, id + ' must move continuously');
       await track.hover();
+      await moving.waitForTimeout(300);
+      const fastStart = await track.evaluate(el => el.scrollLeft);
+      await moving.waitForTimeout(600);
+      assert.ok(await track.evaluate(el => el.scrollLeft) - fastStart > normalDistance * 2, 'Hover must accelerate ' + id);
+      await moving.mouse.move(1, 1);
+      await track.focus();
       let still = await track.evaluate(el => el.scrollLeft);
       await moving.waitForTimeout(300);
-      assert.ok(Math.abs(await track.evaluate(el => el.scrollLeft) - still) < 2, 'Hover must pause ' + id);
-      await moving.mouse.move(1, 1);
-      await moving.waitForTimeout(300);
-      assert.ok(Math.abs(await track.evaluate(el => el.scrollLeft) - still) > 2, 'Leaving must resume ' + id);
-      await track.focus();
-      still = await track.evaluate(el => el.scrollLeft);
-      await moving.waitForTimeout(300);
       assert.ok(Math.abs(await track.evaluate(el => el.scrollLeft) - still) < 2, 'Keyboard focus must pause ' + id);
+      await track.evaluate(el => {
+        const cycle = el.querySelector('[data-carousel-copy]').getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+        el.scrollLeft = cycle - 15;
+      });
       await moving.locator('.brand').first().focus();
+      await track.scrollIntoViewIfNeeded();
+      await moving.mouse.move(1, 1);
+      await moving.waitForTimeout(1100);
+      assert.ok(await track.evaluate(el => el.scrollLeft) < 200, 'The loop must wrap seamlessly to the first artwork: ' + id);
     }
     await moving.locator('#technology-track').scrollIntoViewIfNeeded();
     await moving.mouse.move(1, 1);
@@ -138,7 +160,7 @@ async function main() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.screenshot({ path: path.join(root, 'outputs/corporate-mobile.png'), animations: 'disabled' });
     assert.deepEqual(errors, []);
-    console.log('PASS: automatic hero, two continuous logo loops, no carousel buttons, hover/focus pause, reduced motion, transparent logos, keyboard, preserved content, modal, 9 widths and no-JS.');
+    console.log('PASS: full-width infinite logo rails through 4K, hover acceleration, seamless wrap, INDRA project, automatic hero, keyboard/focus pause, reduced motion, logos, preserved content, modal and no-JS.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

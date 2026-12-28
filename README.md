@@ -39,12 +39,17 @@ versión anterior en `v1.html`, que permite regresar al perfil principal.
 
 - Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
 - La portada avanza automáticamente cada 6,5 segundos. Empresas y tecnologías
-  se desplazan de forma continua en bucle, sin botones de carrusel.
+  se desplazan de forma continua en bucle a todo el ancho de la pantalla,
+  sin botones de carrusel. Se muestran más elementos y el puntero acelera la
+  cinta de forma progresiva para recorrerlos rápidamente.
   Las empresas aparecen antes de los proyectos: Minsait, NTT DATA y SERBATIC.
-  El movimiento se pausa con el puntero, el foco, la interacción táctil o al salir
-  de pantalla. Se puede recorrer con flechas, Inicio/Fin y gestos; Espacio permite
+  El foco, la interacción táctil o salir de pantalla pausan las cintas. La portada
+  también se pausa con el puntero. Se puede recorrer con flechas, Inicio/Fin y gestos; Espacio permite
   pausar desde el teclado. Se respeta la preferencia de movimiento reducido.
   Las copias del bucle quedan ocultas a lectores de pantalla y fuera del foco.
+  Se añaden las repeticiones necesarias para evitar huecos también en pantallas 4K.
+- Se incorpora INDRA como «Proyecto · Desarrollo y mantenimiento», con su
+  logotipo oficial. No se asignan fechas, tecnologías ni resultados no facilitados.
 - Los logos enlazan a la experiencia correspondiente. Se distingue empresa de
   proyecto; las marcas originales mantienen colores y proporciones. Las fuentes
   están documentadas en `assets/companies/SOURCES.md`.

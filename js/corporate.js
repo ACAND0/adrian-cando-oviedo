@@ -14,7 +14,9 @@
     status.className = 'visually-hidden';
     status.id = track.id + '-status';
     status.setAttribute('role', 'status');
-    status.textContent = 'Movimiento automático. Se pausa al pasar el puntero o al enfocar. Usa las flechas, Inicio y Fin para recorrerlo; Espacio para pausar.';
+    status.textContent = hero
+      ? 'Movimiento automático. Se pausa al pasar el puntero o al enfocar. Usa las flechas, Inicio y Fin para recorrerlo; Espacio para pausar.'
+      : 'Cinta infinita. Pasa el puntero para acelerar. Enfoca la cinta para detenerla; usa flechas, Inicio y Fin para recorrerla y Espacio para pausar.';
     carousel.appendChild(status);
     track.setAttribute('aria-describedby', status.id);
     let active = 0;
@@ -29,6 +31,7 @@
     let lastTime = 0;
     let position = 0;
     let loopWidth = 0;
+    let speed = 0.042;
     const copies = [];
 
     function offset(slide) {
@@ -41,6 +44,37 @@
         slide.setAttribute('aria-hidden', String(i !== index));
       });
     }
+    function appendCopy(slide) {
+      const copyIndex = copies.length;
+      const copy = slide.cloneNode(true);
+      copy.removeAttribute('data-slide');
+      copy.setAttribute('data-carousel-copy', '');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      copy.querySelectorAll('[id]').forEach(function (element) {
+        const oldId = element.id;
+        const newId = oldId + '-copy-' + track.id + '-' + copyIndex;
+        element.id = newId;
+        copy.querySelectorAll('*').forEach(function (child) {
+          Array.from(child.attributes).forEach(function (attribute) {
+            if (attribute.value.includes('url(#' + oldId + ')')) child.setAttribute(attribute.name, attribute.value.replaceAll('url(#' + oldId + ')', 'url(#' + newId + ')'));
+            if ((attribute.name === 'href' || attribute.name === 'xlink:href') && attribute.value === '#' + oldId) child.setAttribute(attribute.name, '#' + newId);
+          });
+        });
+      });
+      copy.querySelectorAll('a,button,[tabindex]').forEach(function (element) { element.tabIndex = -1; });
+      if (copy.tagName === 'A') copy.tabIndex = -1;
+      track.appendChild(copy);
+      copies.push(copy);
+    }
+    function fillLoop() {
+      if (hero) return;
+      loopWidth = offset(copies[0]);
+      if (loopWidth <= 0) return;
+      while (track.scrollWidth < loopWidth + track.clientWidth + 2 && copies.length < slides.length * 8) {
+        slides.forEach(appendCopy);
+      }
+    }
     slides.forEach(function (slide, index) {
       if (slide.tagName !== 'A') {
         slide.setAttribute('role', 'group');
@@ -50,26 +84,7 @@
       const name = hero ? '' : ((image && image.alt) || slide.textContent.trim());
       slide.setAttribute('aria-label', (name ? name + ', ' : '') + (index + 1) + ' de ' + slides.length);
       if (!hero) {
-        const copy = slide.cloneNode(true);
-        copy.removeAttribute('data-slide');
-        copy.setAttribute('data-carousel-copy', '');
-        copy.setAttribute('aria-hidden', 'true');
-        copy.inert = true;
-        copy.querySelectorAll('[id]').forEach(function (element) {
-          const oldId = element.id;
-          const newId = oldId + '-copy-' + track.id + '-' + index;
-          element.id = newId;
-          copy.querySelectorAll('*').forEach(function (child) {
-            Array.from(child.attributes).forEach(function (attribute) {
-              if (attribute.value.includes('url(#' + oldId + ')')) child.setAttribute(attribute.name, attribute.value.replaceAll('url(#' + oldId + ')', 'url(#' + newId + ')'));
-              if ((attribute.name === 'href' || attribute.name === 'xlink:href') && attribute.value === '#' + oldId) child.setAttribute(attribute.name, '#' + newId);
-            });
-          });
-        });
-        copy.querySelectorAll('a,button,[tabindex]').forEach(function (element) { element.tabIndex = -1; });
-        if (copy.tagName === 'A') copy.tabIndex = -1;
-        track.appendChild(copy);
-        copies.push(copy);
+        appendCopy(slide);
       }
     });
     function go(index) {
@@ -81,7 +96,9 @@
     function tick(time) {
       const elapsed = lastTime ? Math.min(time - lastTime, 64) : 0;
       lastTime = time;
-      position += elapsed * 0.028;
+      const targetSpeed = hovered ? 0.2 : 0.042;
+      speed += (targetSpeed - speed) * Math.min(elapsed / 240, 1);
+      position += elapsed * speed;
       if (loopWidth > 0) position %= loopWidth;
       track.scrollLeft = position;
       frame = requestAnimationFrame(tick);
@@ -91,7 +108,8 @@
       clearTimeout(timer);
       frame = 0;
       lastTime = 0;
-      const paused = reducedMotion.matches || hovered || focused || touching || manuallyPaused || !visible || document.hidden;
+      fillLoop();
+      const paused = reducedMotion.matches || (hero && hovered) || focused || touching || manuallyPaused || !visible || document.hidden;
       carousel.dataset.moving = String(!paused);
       if (paused) return;
       if (hero) {
@@ -100,7 +118,6 @@
           syncMotion();
         }, 6500);
       } else {
-        loopWidth = offset(copies[0]);
         if (loopWidth <= 0) return;
         position = track.scrollLeft % loopWidth;
         track.scrollLeft = position;

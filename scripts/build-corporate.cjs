@@ -27,18 +27,27 @@ const companyData = [
   ['minsait', 'Minsait · Grupo Indra', 'Empresa · Etapa actual', 'trayectoria-minsait'],
   ['ntt-data', 'NTT DATA', 'Empresa · Desarrollo y análisis', 'trayectoria-adif-desarrollo'],
   ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial'],
+  ['indra', 'INDRA', 'Proyecto · Desarrollo y mantenimiento', null],
   ['repsol', 'Repsol', 'Proyecto · Estrategia ECM', 'caso-repsol'],
   ['ferrovial', 'Ferrovial', 'Proyecto · Exportación documental', 'caso-ferrovial'],
   ['acciona', 'ACCIONA', 'Proyecto · Aplicaciones D2', 'caso-acciona'],
   ['mapfre', 'MAPFRE', 'Proyecto · Aplicaciones Java', 'etapas-anteriores']
 ];
-const companies = `<section class="companies-section content-width" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
-  <div class="rail-heading"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div></div>
-  <div class="company-track carousel-track" id="company-track" tabindex="0" aria-label="Empresas y proyectos; desplázate para ver todos los logos">${companyData.map(([id, name, relation, target]) => `<a class="company-slide" data-slide href="#${target}"><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${relation}</span></a>`).join('')}</div>
-  <p class="rail-note">Etapas en Minsait, NTT DATA y SERBATIC; proyectos para las organizaciones indicadas.</p>
+function companySlide([id, name, relation, target]) {
+  const tag = target ? 'a' : 'div';
+  const href = target ? ` href="#${target}"` : '';
+  return `<${tag} class="company-slide" data-slide${href}><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${relation}</span></${tag}>`;
+}
+const companies = `<section class="companies-section" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
+  <div class="rail-heading content-width"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div></div>
+  <div class="company-track carousel-track" id="company-track" tabindex="0" aria-label="Empresas y proyectos; desplázate para ver todos los logos">${companyData.map(companySlide).join('')}</div>
+  <p class="rail-note content-width">Etapas en Minsait, NTT DATA y SERBATIC; proyectos para las organizaciones indicadas.</p>
 </section>`;
 let technologies = section('tecnologias');
 technologies = technologies.replace('<section ', '<section data-carousel ')
+  .replace('class="section content-width"', 'class="section"')
+  .replace('class="technology-heading"', 'class="technology-heading content-width"')
+  .replace('class="skill-tags"', 'class="skill-tags content-width"')
   .replace('<div class="skill-grid" aria-label="Tecnologías">', '<div class="skill-grid carousel-track" id="technology-track" tabindex="0" aria-label="Tecnologías; desplázate para ver todos los logos">')
   .replaceAll('<div><span class="skill-art"', '<div class="technology-slide" data-slide><span class="skill-art"')
   .replace('Una base técnica al servicio de la operativa documental.', 'El ecosistema técnico de mi experiencia profesional.')
@@ -52,8 +61,8 @@ html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
 html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', '');
 html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow"><\/use><\/svg>/g, '');
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
-html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=automatic-2">');
-html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=automatic-2" defer></script>');
+html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=wide-loop-3">');
+html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=wide-loop-3" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');

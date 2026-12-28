@@ -15,6 +15,7 @@ Company names and logos remain the property of their respective owners. Official
 | [acciona.svg](acciona.svg) | ACCIONA | [Source](https://www.acciona.com/) | [Original](https://www.acciona.com/content/dam/accioname/logo-acciona.svg) | 37,544 |
 | [serbatic.svg](serbatic.svg) | SERBATIC | [Source](https://www.serbatic.es/) | [Original](https://www.serbatic.es/wp-content/uploads/2023/02/SERBATIC-LOGO-1.svg) | 6,547 |
 | [mapfre.svg](mapfre.svg) | MAPFRE | [Source](https://www.mapfre.es/) | [Original](https://www.mapfre.es/media/mapfre-logo.svg) | 2,009 |
+| [indra.svg](indra.svg) | INDRA | [Source](https://defence.indragroup.com/es) | [Original](https://defence.indragroup.com/cms-content/2025/06/indra-logo-dark.svg) | 1,809 |
 
 ## Version and attribution notes
 
@@ -25,6 +26,7 @@ Company names and logos remain the property of their respective owners. Official
 - **ACCIONA** (`acciona.svg`): Official red/black logo lockup, including its supplied tagline; original masks and internal references preserved.
 - **SERBATIC** (`serbatic.svg`): Official dark logo lockup linked in the website header. The footer link to serbatic_logo_2024.svg returned 404; this working header original was used.
 - **MAPFRE** (`mapfre.svg`): Official red horizontal logo; supplied website version preserved.
+- **INDRA** (`indra.svg`): Current Indra commercial-brand logo from its official Defence website header, also linked by the official Air Traffic and Mobility sites. Original dark teal variant, distinct from the Indra Group lockup. Downloaded 2026-12-28T13:50:17.254680+00:00; byte-for-byte original, with colors, geometry and viewBox preserved. SVG validated as self-contained, with no scripts, event handlers or external rendering references. Brand ownership remains with Indra.
 
 ## Unavailable: ADIF
 
@@ -45,3 +47,4 @@ Final bounded Commons follow-up: checked https://commons.wikimedia.org/wiki/Cate
 - `acciona.svg`: `1f470e09edc8d0c7a1cf4b8949c1caf421442b84d5b75253ea43ff5086bde419`
 - `serbatic.svg`: `503c1c6b8eea51c2ccd4239bda81fd9306a618da50af75ee8a535f2cedc81017`
 - `mapfre.svg`: `11dfe582bb6532a84b6ce2ec2c469e513520a2fba36b682920a10a7644a6d1b8`
+- `indra.svg`: `f81a52860f1236e1ae1e2da1ca1c7f2c6c10d9568fa7c4fb8dca6294b687c63e`

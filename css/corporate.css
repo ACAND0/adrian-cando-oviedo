@@ -71,7 +71,7 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .rail-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 24px; }
 .rail-heading h2 { font-size: 1.5rem; letter-spacing: -.03em; margin-top: 7px; }
 .company-track { display: flex; gap: 0; }
-.company-slide { flex: 0 0 25%; min-width: 0; border-right: 1px solid #e3e9f2; padding: 4px 24px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+.company-slide { flex: 0 0 224px; min-width: 0; border-right: 1px solid #e3e9f2; padding: 4px 24px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
 .company-slide:hover { background: #f4f8ff; }
 .company-logo { height: 60px; width: 100%; display: grid; place-items: center; }
 .company-logo img { display: block; max-width: 160px; max-height: 54px; width: 100%; height: auto; object-fit: contain; }
@@ -85,12 +85,13 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .carousel-rotation:disabled { color: #526179; cursor: default; }
 #tecnologias { position: relative; padding-block: 38px 42px; border-top: 1px solid var(--line); }
 .technology-heading { align-items: center; gap: 30px; margin: 0 0 25px; }
+.technology-heading.content-width { margin: 0 auto 25px; }
 .technology-heading .eyebrow { display: none; }
 .technology-heading h2 { margin: 0; font-size: 1.5rem; }
 .technology-heading > p { font-size: .875rem; max-width: 290px; }
 #tecnologias > .carousel-controls { position: absolute; right: 0; top: 38px; }
 .skill-grid { display: flex; gap: 16px; }
-.skill-grid > div { flex: 0 0 calc((100% - 64px) / 5); border: 1px solid #dfe6f0; border-radius: 8px; background: #fff; padding: 15px 12px 13px; }
+.skill-grid > div { flex: 0 0 210px; border: 1px solid #dfe6f0; border-radius: 8px; background: #fff; padding: 15px 12px 13px; }
 .skill-art { height: 70px; margin-bottom: 8px; }
 .skill-art img { width: 58px; height: 58px; }
 .skill-art .logo-dfc { width: 164px; height: 64px; max-width: 100%; }
@@ -189,7 +190,7 @@ details > summary { font-size: .9375rem; color: #214774; }
   .corporate-hero h1, .corporate-hero .hero-slide h2 { font-size: 3rem; }
   .technology-heading { display: block; }
   .technology-heading > p { margin-top: 8px; max-width: none; }
-  .skill-grid > div { flex-basis: calc((100% - 48px)/4); }
+  .skill-grid > div { flex-basis: 200px; }
 }
 @media (max-width: 800px) {
   .utility-bar > div > span { display: none; }
@@ -206,7 +207,7 @@ details > summary { font-size: .9375rem; color: #214774; }
   .hero-profile figcaption, .profile-caption p { font-size: .8125rem; }
   .profile-caption { display: block; }
   .profile-caption > span { display: block; margin-bottom: 5px; }
-  .company-slide { flex-basis: 33.333%; padding-inline: 18px; }
+  .company-slide { flex-basis: 210px; padding-inline: 18px; }
   .section-heading { grid-template-columns: 1fr; gap: 18px; }
   .has-js .solution-map { grid-template-columns: 1fr; }
   .case-list { gap: 0 26px; }
@@ -246,7 +247,7 @@ details > summary { font-size: .9375rem; color: #214774; }
   .rail-heading { display: block; margin-bottom: 22px; }
   .rail-heading h2 { font-size: 1.375rem; }
   .rail-heading .carousel-controls { margin-top: 18px; }
-  .company-slide { flex-basis: 72%; padding-inline: 20px; }
+  .company-slide { flex-basis: 190px; padding-inline: 20px; }
   .company-relation { font-size: .875rem; }
   .rail-note { font-size: .8125rem; }
   #tecnologias { padding-block: 28px 32px; }
@@ -255,7 +256,7 @@ details > summary { font-size: .9375rem; color: #214774; }
   .technology-heading > p { font-size: .9375rem; }
   #tecnologias > .carousel-controls { position: static; margin-bottom: 22px; }
   .skill-grid { gap: 12px; }
-  .skill-grid > div { flex-basis: 60%; padding: 15px 12px; }
+  .skill-grid > div { flex-basis: 180px; padding: 15px 12px; }
   .skill-art { height: 74px; }
   .skill-grid > div > span:last-child { font-size: .9375rem; }
   .section { padding-block: 48px; }
