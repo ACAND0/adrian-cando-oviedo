@@ -49,7 +49,7 @@ technologies = technologies.replace('<section ', '<section data-carousel ')
   .replace('Tecnologías<br>y especialidades.', 'Tecnologías que conectan mi trabajo.');
 let html = source.replace(section('sobre'), hero).replace(section('tecnologias'), '');
 html = html.replace(/<div class="domain-strip content-width"[\s\S]*?<\/div><\/div>/, companies + '\n' + technologies);
-html = html.replace('<body>', '<body class="corporate"><div class="utility-bar"><div class="content-width"><span>Adrián Cando Oviedo · Portfolio profesional</span><a href="v1.html">Ver versión anterior</a></div></div>');
+html = html.replace('<body>', '<body class="corporate">');
 html = html.replace('>acando<span>.</span></a><nav', '><span class="brand-symbol" aria-hidden="true">ac</span>acando<span>.</span></a><nav');
 html = html.replace(/<p class="eyebrow">\d{2} \/ /g, '<p class="eyebrow">');
 html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
