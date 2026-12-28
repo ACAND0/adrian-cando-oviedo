@@ -6,8 +6,8 @@ const { pathToFileURL } = require('node:url');
 
 async function main() {
   const root = path.resolve(__dirname, '..');
-  const url = process.argv[2] || pathToFileURL(path.join(root, 'corporativo.html')).href;
-  const originalURL = url.replace(/corporativo\.html(?:\?.*)?$/, 'index.html');
+  const url = process.argv[2] || pathToFileURL(path.join(root, 'index.html')).href;
+  const originalURL = new URL('v1.html', url).href;
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
@@ -39,7 +39,13 @@ async function main() {
         assert.deepEqual(actual, expected.map(text => text.replace(/^\d{2}/, '')));
       } else assert.deepEqual(actual, expected);
     }
-    assert.equal(await original.locator('a.alternative-link').getAttribute('href'), 'corporativo.html');
+    assert.equal(await original.locator('a.alternative-link').getAttribute('href'), 'index.html');
+    assert.equal(await page.locator('.original-link').getAttribute('href'), 'v1.html');
+    const alias = await context.newPage();
+    await alias.goto(new URL('corporativo.html?source=legacy#caso-adif-desarrollo', url).href, { waitUntil: 'domcontentloaded' });
+    await alias.waitForURL(/index\.html\?source=legacy#caso-adif-desarrollo$/);
+    assert.equal(await alias.locator('#caso-adif-desarrollo details').evaluate(el => el.open), true);
+    await alias.close();
     await original.close();
 
     const hero = page.locator('.hero-carousel');

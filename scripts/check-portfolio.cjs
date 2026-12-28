@@ -5,7 +5,7 @@ const { pathToFileURL } = require("node:url");
 
 async function main() {
   const root = path.resolve(__dirname, "..");
-  const url = process.argv[2] || pathToFileURL(path.join(root, "index.html")).href;
+  const url = process.argv[2] || pathToFileURL(path.join(root, "v1.html")).href;
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });

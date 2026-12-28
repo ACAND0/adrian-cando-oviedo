@@ -5,8 +5,9 @@ migraciones ECM, integraciones y automatización empresarial.
 
 ## Diseño y contenido
 
-Un único diseño carbón con acento dorado, composición editorial y página
-continua. El contenido presenta un perfil profesional, su especialización y
+El diseño principal es corporativo, con fondos blancos, azul y página
+continua. La versión anterior, carbón y dorado, se conserva en `v1.html`.
+El contenido presenta un perfil profesional, su especialización y
 su trayectoria, sin plantearse como un catálogo de servicios. La portada
 presenta nombre, cargo y enlaces directos al trabajo y al contacto profesional.
 
@@ -30,11 +31,11 @@ presenta nombre, cargo y enlaces directos al trabajo y al contacto profesional.
 
 ## Archivos
 
-### Alternativa corporativa
+### Perfil corporativo principal
 
-`corporativo.html` presenta una versión adicional inspirada en la composición
-de OpenText: blanco, azul, cabecera corporativa y bloques amplios. La página
-principal conserva el diseño carbón y dorado y enlaza esta alternativa en el pie.
+`index.html` presenta el perfil principal inspirado en la composición
+de OpenText: blanco, azul, cabecera corporativa y bloques amplios. Enlaza la
+versión anterior en `v1.html`, que permite regresar al perfil principal.
 
 - Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
 - Navegación con botones, flechas del teclado, Inicio/Fin y desplazamiento táctil.
@@ -47,7 +48,7 @@ principal conserva el diseño carbón y dorado y enlaza esta alternativa en el p
   están documentadas en `assets/companies/SOURCES.md`.
 - La fotografía conserva el recorte original y el fondo pizarra en CSS.
 - `scripts/build-corporate.cjs` genera el HTML a partir del contenido de
-  `index.html`; ejecutarlo tras actualizar trabajos, trayectoria o formación.
+  `v1.html`; ejecutarlo tras actualizar trabajos, trayectoria o formación.
 - `css/corporate.css` y `js/corporate.js` definen la presentación y los carruseles.
   Se reutilizan los estilos base y las interacciones del portfolio original.
 - `assets/brand/corporate.html`, `assets/og-corporate.png` y
@@ -60,12 +61,15 @@ node scripts/build-corporate.cjs
 node scripts/check-corporate.cjs
 ```
 
-La alternativa se publica en
-https://acand0.github.io/adrian-cando-oviedo/corporativo.html
+El perfil principal se publica en
+https://acand0.github.io/adrian-cando-oviedo/
 
-### Portfolio original
+La dirección anterior `corporativo.html` redirige al perfil principal y conserva
+los parámetros y enlaces a secciones cuando JavaScript está disponible.
 
-- `index.html`: contenido completo y metadatos.
+### Versión anterior
+
+- `v1.html`: versión carbón y dorado, contenido completo y metadatos propios.
 - `css/styles.css`: composición responsive, foco, movimiento reducido e impresión.
 - `js/main.js`: mapa accesible, enlaces directos, navegación activa y diálogo de imágenes.
 - `assets/optimized/`: versiones WebP dimensionadas; retrato y logos con transparencia y compresión sin pérdida.
@@ -106,7 +110,7 @@ Playwright para las pruebas y Sharp para exportar imágenes.
 ```sh
 node scripts/optimize-assets.cjs
 node scripts/check-portfolio.cjs
-node scripts/check-portfolio.cjs https://acand0.github.io/adrian-cando-oviedo/
+node scripts/check-portfolio.cjs https://acand0.github.io/adrian-cando-oviedo/v1.html
 ```
 
 Se puede indicar un Chrome instalado mediante `CHROME_PATH`. Las capturas de

@@ -1,8 +1,8 @@
-/* Keep the alternative's professional content in sync with the original portfolio. */
+/* Generate the main corporate profile from the preserved professional content. */
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'v1.html'), 'utf8');
 function section(id) {
   const match = source.match(new RegExp('<section[^>]* id="' + id + '"[\\s\\S]*?</section>'));
   if (!match) throw new Error('Missing source section: ' + id);
@@ -49,7 +49,7 @@ technologies = technologies.replace('<section ', '<section data-carousel ')
   .replace('Tecnologías<br>y especialidades.', 'Tecnologías que conectan mi trabajo.');
 let html = source.replace(section('sobre'), hero).replace(section('tecnologias'), '');
 html = html.replace(/<div class="domain-strip content-width"[\s\S]*?<\/div><\/div>/, companies + '\n' + technologies);
-html = html.replace('<body>', '<body class="corporate"><div class="utility-bar"><div class="content-width"><span>Adrián Cando Oviedo · Portfolio profesional</span><a href="index.html">Ver versión original</a></div></div>');
+html = html.replace('<body>', '<body class="corporate"><div class="utility-bar"><div class="content-width"><span>Adrián Cando Oviedo · Portfolio profesional</span><a href="v1.html">Ver versión anterior</a></div></div>');
 html = html.replace('>acando<span>.</span></a><nav', '><span class="brand-symbol" aria-hidden="true">ac</span>acando<span>.</span></a><nav');
 html = html.replace(/<p class="eyebrow">\d{2} \/ /g, '<p class="eyebrow">');
 html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
@@ -58,14 +58,14 @@ html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
 html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css">');
 html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js" defer></script>');
-html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión corporativa</title>');
-html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/"', 'https://acand0.github.io/adrian-cando-oviedo/corporativo.html"');
+html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
+html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');
 html = html.replace('content="#141515"', 'content="#ffffff"');
 html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
 html = html.replace(/  <link rel="icon" type="image\/png"[^\n]*\n/g, '');
 html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png').replace('en negro y dorado.', 'en azul y blanco.');
 html = html.replace('>Volver al inicio ↑</a>', '>Volver al inicio</a>');
 html = html.replace(/<a class="alternative-link"[\s\S]*?<\/a>/g, '');
-html = html.replace('<p>© <span data-year>', '<a class="original-link" href="index.html">Versión original</a><p>© <span data-year>');
-fs.writeFileSync(path.join(root, 'corporativo.html'), html);
-console.log('Built corporativo.html from the portfolio content.');
+html = html.replace('<p>© <span data-year>', '<a class="original-link" href="v1.html">Versión anterior</a><p>© <span data-year>');
+fs.writeFileSync(path.join(root, 'index.html'), html);
+console.log('Built the corporate index.html from the content in v1.html.');
