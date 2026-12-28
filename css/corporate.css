@@ -84,7 +84,7 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .carousel-rotation:hover:not(:disabled) { background: #e9f1ff; border-color: #0756ed; }
 .carousel-rotation:disabled { color: #526179; cursor: default; }
 #tecnologias { position: relative; padding-block: 38px 42px; border-top: 1px solid var(--line); }
-.technology-heading { align-items: center; gap: 30px; margin: 0 175px 25px 0; }
+.technology-heading { align-items: center; gap: 30px; margin: 0 0 25px; }
 .technology-heading .eyebrow { display: none; }
 .technology-heading h2 { margin: 0; font-size: 1.5rem; }
 .technology-heading > p { font-size: .875rem; max-width: 290px; }
@@ -94,13 +94,15 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .skill-art { height: 70px; margin-bottom: 8px; }
 .skill-art img { width: 58px; height: 58px; }
 .skill-art .logo-dfc { width: 164px; height: 64px; max-width: 100%; }
-.skill-art:has(.logo-dfc) { background: #142441; border-radius: 6px; }
+.skill-art:has(.logo-dfc) { background: transparent; }
 .skill-art .logo-rest { filter: none; }
-.skill-art:has(.logo-rest) { background: #142441; border-radius: 6px; }
+.skill-art:has(.logo-rest) { background: transparent; }
 .skill-config { width: 66px; height: 66px; }
 .skill-config > svg { width: 66px; height: 66px; }
 .skill-art .skill-config > img { width: 58px; height: 58px; }
 .skill-grid > div > span:last-child { font-size: .875rem; color: #263d5e; }
+.has-js .company-track, .has-js .skill-grid.carousel-track { scroll-snap-type: none; scroll-behavior: auto; }
+[data-carousel-copy] { pointer-events: none; }
 .skill-tags { margin-top: 20px; }
 .skill-tags > span { color: #475b78; font-size: .8125rem; }
 .section { padding-block: 80px; }
@@ -290,7 +292,7 @@ details > summary { font-size: .9375rem; color: #214774; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
 @media print {
-  .utility-bar, .carousel-controls, .carousel-rotation { display: none !important; }
+  .utility-bar, .carousel-controls, .carousel-rotation, [data-carousel-copy] { display: none !important; }
   .hero-inner { display: block; }
   .hero-slide { flex-basis: 100%; }
   .carousel-track { overflow: visible; flex-wrap: wrap; }

@@ -38,15 +38,20 @@ de OpenText: blanco, azul, cabecera corporativa y bloques amplios. Enlaza la
 versión anterior en `v1.html`, que permite regresar al perfil principal.
 
 - Tres diapositivas de perfil y carruseles independientes de empresas y tecnologías.
-- Navegación con botones, flechas del teclado, Inicio/Fin y desplazamiento táctil.
-  El carrusel de empresas muestra primero Minsait, NTT DATA y SERBATIC, después
-  los proyectos. Avanza automáticamente cada cuatro segundos con control de pausa;
-  se detiene al interactuar, al pasar el puntero o al quedar fuera de pantalla.
-  El movimiento reducido lo desactiva. Portada y tecnologías se recorren manualmente.
+- La portada avanza automáticamente cada 6,5 segundos. Empresas y tecnologías
+  se desplazan de forma continua en bucle, sin botones de carrusel.
+  Las empresas aparecen antes de los proyectos: Minsait, NTT DATA y SERBATIC.
+  El movimiento se pausa con el puntero, el foco, la interacción táctil o al salir
+  de pantalla. Se puede recorrer con flechas, Inicio/Fin y gestos; Espacio permite
+  pausar desde el teclado. Se respeta la preferencia de movimiento reducido.
+  Las copias del bucle quedan ocultas a lectores de pantalla y fuera del foco.
 - Los logos enlazan a la experiencia correspondiente. Se distingue empresa de
   proyecto; las marcas originales mantienen colores y proporciones. Las fuentes
   están documentadas en `assets/companies/SOURCES.md`.
 - La fotografía conserva el recorte original y el fondo pizarra en CSS.
+- DFCs utiliza `assets/technologies/dfc-light.svg`, con el texto negro, y REST APIs
+  conserva su logo negro. Ambos se muestran sobre fondo transparente; la versión
+  anterior mantiene el logotipo DFCs original para el fondo oscuro.
 - `scripts/build-corporate.cjs` genera el HTML a partir del contenido de
   `v1.html`; ejecutarlo tras actualizar trabajos, trayectoria o formación.
 - `css/corporate.css` y `js/corporate.js` definen la presentación y los carruseles.

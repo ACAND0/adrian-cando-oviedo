@@ -4,73 +4,43 @@
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
     const track = carousel.querySelector('.carousel-track');
     const slides = Array.from(track.querySelectorAll('[data-slide]'));
-    const previous = carousel.querySelector('[data-prev]');
-    const next = carousel.querySelector('[data-next]');
-    const status = carousel.querySelector('[data-carousel-status]');
     const hero = carousel.dataset.carouselKind === 'hero';
     if (!slides.length) return;
     carousel.setAttribute('role', 'region');
-    if (!carousel.hasAttribute('aria-label') && carousel.querySelector('h2')) {
-      carousel.setAttribute('aria-labelledby', carousel.querySelector('h2').id);
-    }
+    const heading = carousel.querySelector('h2');
+    if (!carousel.hasAttribute('aria-label') && heading) carousel.setAttribute('aria-labelledby', heading.id);
+
+    const status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.id = track.id + '-status';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Movimiento automático. Se pausa al pasar el puntero o al enfocar. Usa las flechas, Inicio y Fin para recorrerlo; Espacio para pausar.';
+    carousel.appendChild(status);
+    track.setAttribute('aria-describedby', status.id);
     let active = 0;
+    let hovered = false;
+    let focused = false;
+    let touching = false;
+    let manuallyPaused = false;
+    let visible = false;
     let frame = 0;
-    function offset(index) {
-      return slides[index].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    let timer = 0;
+    let resumeTimer = 0;
+    let lastTime = 0;
+    let position = 0;
+    let loopWidth = 0;
+    const copies = [];
+
+    function offset(slide) {
+      return slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
     }
-    function update() {
-      frame = 0;
-      const max = Math.max(0, track.scrollWidth - track.clientWidth);
-      let closest = 0;
-      let distance = Infinity;
-      slides.forEach(function (slide, index) {
-        const current = Math.abs(offset(index) - track.scrollLeft);
-        if (current < distance) { distance = current; closest = index; }
+    function selectHero(index) {
+      active = index;
+      slides.forEach(function (slide, i) {
+        slide.inert = i !== index;
+        slide.setAttribute('aria-hidden', String(i !== index));
       });
-      active = closest;
-      previous.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max - 2;
-      if (hero) {
-        status.textContent = (active + 1) + ' / ' + slides.length;
-        slides.forEach(function (slide, index) {
-          slide.inert = index !== active;
-          slide.setAttribute('aria-hidden', String(index !== active));
-        });
-      } else {
-        const right = track.getBoundingClientRect().right;
-        const last = slides.reduce(function (current, slide, index) {
-          return slide.getBoundingClientRect().left < right - 3 ? index : current;
-        }, active);
-        status.textContent = (active + 1) + '–' + (last + 1) + ' / ' + slides.length;
-      }
     }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    function go(index) {
-      const target = Math.max(0, Math.min(slides.length - 1, index));
-      active = target;
-      track.scrollTo({ left: offset(target), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    }
-    previous.addEventListener('click', function () { go(active - 1); });
-    next.addEventListener('click', function () { go(active + 1); });
-    track.addEventListener('scroll', schedule, { passive: true });
-    track.addEventListener('keydown', function (event) {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      if (event.key === 'ArrowLeft') go(active - 1);
-      if (event.key === 'ArrowRight') go(active + 1);
-      if (event.key === 'Home') go(0);
-      if (event.key === 'End') go(slides.length - 1);
-    });
-    track.addEventListener('focusin', function (event) {
-      const slide = event.target.closest('[data-slide]');
-      if (slide && !hero) {
-        const box = slide.getBoundingClientRect();
-        const bounds = track.getBoundingClientRect();
-        if (box.left < bounds.left || box.right > bounds.right) go(slides.indexOf(slide));
-      }
-    });
     slides.forEach(function (slide, index) {
       if (slide.tagName !== 'A') {
         slide.setAttribute('role', 'group');
@@ -79,57 +49,117 @@
       const image = slide.querySelector('img');
       const name = hero ? '' : ((image && image.alt) || slide.textContent.trim());
       slide.setAttribute('aria-label', (name ? name + ', ' : '') + (index + 1) + ' de ' + slides.length);
+      if (!hero) {
+        const copy = slide.cloneNode(true);
+        copy.removeAttribute('data-slide');
+        copy.setAttribute('data-carousel-copy', '');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.querySelectorAll('[id]').forEach(function (element) {
+          const oldId = element.id;
+          const newId = oldId + '-copy-' + track.id + '-' + index;
+          element.id = newId;
+          copy.querySelectorAll('*').forEach(function (child) {
+            Array.from(child.attributes).forEach(function (attribute) {
+              if (attribute.value.includes('url(#' + oldId + ')')) child.setAttribute(attribute.name, attribute.value.replaceAll('url(#' + oldId + ')', 'url(#' + newId + ')'));
+              if ((attribute.name === 'href' || attribute.name === 'xlink:href') && attribute.value === '#' + oldId) child.setAttribute(attribute.name, '#' + newId);
+            });
+          });
+        });
+        copy.querySelectorAll('a,button,[tabindex]').forEach(function (element) { element.tabIndex = -1; });
+        if (copy.tagName === 'A') copy.tabIndex = -1;
+        track.appendChild(copy);
+        copies.push(copy);
+      }
     });
-    const observer = new ResizeObserver(schedule);
-    observer.observe(track);
-    update();
-
-    if (carousel.hasAttribute('data-auto-rotate')) {
-      const rotation = carousel.querySelector('[data-rotation]');
-      let paused = false;
-      let hovered = false;
-      let visible = false;
-      let timer;
-      function stopTimer() {
-        window.clearTimeout(timer);
-      }
-      function syncRotation() {
-        stopTimer();
-        const rotating = !paused && !reducedMotion.matches;
-        rotation.disabled = reducedMotion.matches;
-        rotation.textContent = reducedMotion.matches ? 'Movimiento reducido' : (paused ? 'Activar movimiento' : 'Pausar movimiento');
-        status.setAttribute('aria-live', rotating ? 'off' : 'polite');
-        if (!rotating || hovered || !visible || document.hidden) return;
-        timer = window.setTimeout(function () {
-          const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 3;
-          go(atEnd ? 0 : active + 1);
-          syncRotation();
-        }, 4000);
-      }
-      function pauseForInteraction(event) {
-        if (event && event.target === rotation) return;
-        paused = true;
-        syncRotation();
-      }
-      rotation.addEventListener('click', function () {
-        paused = !paused;
-        syncRotation();
-      });
-      carousel.addEventListener('mouseenter', function () { hovered = true; syncRotation(); });
-      carousel.addEventListener('mouseleave', function () { hovered = false; syncRotation(); });
-      carousel.addEventListener('focusin', pauseForInteraction);
-      previous.addEventListener('click', pauseForInteraction);
-      next.addEventListener('click', pauseForInteraction);
-      track.addEventListener('pointerdown', pauseForInteraction, { passive: true });
-      track.addEventListener('wheel', pauseForInteraction, { passive: true });
-      reducedMotion.addEventListener('change', syncRotation);
-      document.addEventListener('visibilitychange', syncRotation);
-      const visibility = new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        syncRotation();
-      }, { threshold: 0.25 });
-      visibility.observe(carousel);
-      syncRotation();
+    function go(index) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      active = target;
+      if (hero) selectHero(target);
+      track.scrollTo({ left: offset(slides[target]), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     }
+    function tick(time) {
+      const elapsed = lastTime ? Math.min(time - lastTime, 64) : 0;
+      lastTime = time;
+      position += elapsed * 0.028;
+      if (loopWidth > 0) position %= loopWidth;
+      track.scrollLeft = position;
+      frame = requestAnimationFrame(tick);
+    }
+    function syncMotion() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      frame = 0;
+      lastTime = 0;
+      const paused = reducedMotion.matches || hovered || focused || touching || manuallyPaused || !visible || document.hidden;
+      carousel.dataset.moving = String(!paused);
+      if (paused) return;
+      if (hero) {
+        timer = window.setTimeout(function () {
+          go((active + 1) % slides.length);
+          syncMotion();
+        }, 6500);
+      } else {
+        loopWidth = offset(copies[0]);
+        if (loopWidth <= 0) return;
+        position = track.scrollLeft % loopWidth;
+        track.scrollLeft = position;
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    track.addEventListener('keydown', function (event) {
+      if (event.key === ' ' && event.target === track) {
+        event.preventDefault();
+        manuallyPaused = !manuallyPaused;
+        status.textContent = manuallyPaused ? 'Movimiento pausado.' : 'Movimiento automático activado al salir del carrusel.';
+        syncMotion();
+        return;
+      }
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      active = slides.reduce(function (closest, slide, index) {
+        return Math.abs(offset(slide) - track.scrollLeft) < Math.abs(offset(slides[closest]) - track.scrollLeft) ? index : closest;
+      }, 0);
+      if (event.key === 'ArrowLeft') go(active - 1);
+      if (event.key === 'ArrowRight') go(active + 1);
+      if (event.key === 'Home') go(0);
+      if (event.key === 'End') go(slides.length - 1);
+    });
+    track.addEventListener('scroll', function () {
+      if (!hero) return;
+      const closest = slides.reduce(function (current, slide, index) {
+        return Math.abs(offset(slide) - track.scrollLeft) < Math.abs(offset(slides[current]) - track.scrollLeft) ? index : current;
+      }, 0);
+      if (closest !== active) selectHero(closest);
+    }, { passive: true });
+    track.addEventListener('mouseenter', function () { hovered = true; syncMotion(); });
+    track.addEventListener('mouseleave', function () { hovered = false; syncMotion(); });
+    carousel.addEventListener('focusin', function (event) {
+      focused = true;
+      syncMotion();
+      const slide = event.target.closest('[data-slide]');
+      if (slide && !hero) {
+        const box = slide.getBoundingClientRect();
+        const bounds = track.getBoundingClientRect();
+        if (box.left < bounds.left || box.right > bounds.right) go(slides.indexOf(slide));
+      }
+    });
+    carousel.addEventListener('focusout', function (event) {
+      if (!carousel.contains(event.relatedTarget)) { focused = false; syncMotion(); }
+    });
+    track.addEventListener('pointerdown', function () { touching = true; clearTimeout(resumeTimer); syncMotion(); }, { passive: true });
+    function releasePointer() {
+      clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(function () { touching = false; syncMotion(); }, 1500);
+    }
+    window.addEventListener('pointerup', releasePointer, { passive: true });
+    window.addEventListener('pointercancel', releasePointer, { passive: true });
+    track.addEventListener('wheel', function () { touching = true; syncMotion(); releasePointer(); }, { passive: true });
+    reducedMotion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    new ResizeObserver(syncMotion).observe(track);
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; syncMotion(); }).observe(carousel);
+    if (hero) selectHero(0);
+    syncMotion();
   });
 })();
