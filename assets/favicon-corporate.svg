@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -11 88 88">
-  <title>ac.o.</title>
-  <g fill="#101e34">
-    <path fill-rule="evenodd" d="M22 22v-3h7v29h-7v-3c-2 2-4 4-8 4C7 49 2 43 2 34s5-16 12-16c4 0 6 2 8 4Zm0 12c0-6-2-9-6-9s-7 3-7 9 3 8 7 8 6-3 6-8Z"/>
-    <path d="M55 23l-5 5c-2-2-4-3-6-3-5 0-7 4-7 9s2 8 7 8c2 0 4-1 6-3l5 5c-3 4-7 5-11 5-9 0-15-6-15-15s6-16 15-16c4 0 8 2 11 5Z" transform="translate(6 0) scale(.79 1)"/>
-    <circle cx="49" cy="44.5" r="4.2"/>
-    <path fill-rule="evenodd" d="M66 18c8 0 14 6 14 15.5S74 49 66 49s-14-6-14-15.5S58 18 66 18Zm0 7c-4 0-7 3-7 8.5s3 8.5 7 8.5 7-3 7-8.5-3-8.5-7-8.5Z"/>
-  </g>
-  <circle cx="82.5" cy="44.5" r="4.4" fill="#101e34"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>ACO</title>
+  <rect width="32" height="32" rx="4" fill="#fff"/>
+  <path fill="#101e34" fill-rule="evenodd" d="M1 23 4.5 9h3L11 23H8.5l-.7-3H4.2l-.7 3Zm3.8-5.5h2.4L6 12.5Z"/>
+  <path fill="#101e34" d="M20 9v2.5h-3.5c-1.6 0-2.5 1.4-2.5 3.2v2.6c0 1.8.9 3.2 2.5 3.2H20V23h-3.6c-3.2 0-4.9-2.3-4.9-5.7v-2.6c0-3.4 1.7-5.7 4.9-5.7Z"/>
+  <path fill="#0755e9" fill-rule="evenodd" d="M26 9c3.1 0 4.8 2.2 4.8 5.7v2.6c0 3.5-1.7 5.7-4.8 5.7s-4.8-2.2-4.8-5.7v-2.6C21.2 11.2 22.9 9 26 9Zm0 2.5c-1.5 0-2.3 1.2-2.3 3.2v2.6c0 2 .8 3.2 2.3 3.2s2.3-1.2 2.3-3.2v-2.6c0-2-.8-3.2-2.3-3.2Z"/>
 </svg>
