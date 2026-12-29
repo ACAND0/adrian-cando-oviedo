@@ -48,7 +48,7 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .button-secondary { border-color: #0756ed; color: #064bc9; background: #ffffff50; }
 .button-secondary:hover { background: #e0ebff; border-color: #0756ed; }
 .hero-profile { padding-top: 0; align-self: center; }
-.portrait-frame { border-radius: 16px 16px 5px 5px; background: radial-gradient(ellipse at 50% 18%, #65727d 0%, #424d57 48%, #252c33 100%); }
+.portrait-frame { border-radius: 16px 16px 5px 5px; background: #ffffff78; }
 .hero-profile figcaption { color: #3a4b64; font-size: .8125rem; }
 .hero-profile figcaption a { color: #064fd8; }
 .profile-caption { margin-top: 13px; padding-top: 13px; grid-template-columns: 1fr 1.6fr; }
