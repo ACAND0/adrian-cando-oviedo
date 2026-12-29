@@ -28,8 +28,7 @@ const companyData = [
   ['ntt-data', 'NTT DATA', 'Empresa · Desarrollo y análisis', 'trayectoria-adif-desarrollo'],
   ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial'],
   ['indra', 'INDRA', 'Proyecto · Desarrollo y mantenimiento', null],
-  [null, 'ADIF', 'Proyecto · Desarrollo con Java y Spring', 'caso-adif-desarrollo'],
-  [null, 'ADIF', 'Proyecto · Migración de Documentum', 'caso-adif'],
+  ['adif', 'ADIF', 'Proyecto · Desarrollo con Java y Spring · Migración Documentum', 'caso-adif'],
   ['repsol', 'Repsol', 'Proyecto · Estrategia ECM', 'caso-repsol'],
   ['ferrovial', 'Ferrovial', 'Proyecto · Exportación documental', 'caso-ferrovial'],
   ['acciona', 'ACCIONA', 'Proyecto · Aplicaciones D2', 'caso-acciona'],
@@ -38,11 +37,8 @@ const companyData = [
 function companySlide([id, name, relation, target]) {
   const tag = target ? 'a' : 'div';
   const href = target ? ` href="#${target}"` : '';
-  const [type, description] = relation.split(' · ');
-  const logo = id
-    ? `<img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async">`
-    : `<strong class="company-wordmark">${name}</strong>`;
-  return `<${tag} class="company-slide" data-slide${href}><span class="company-logo">${logo}</span><span class="company-relation">${type}<br>${description}</span></${tag}>`;
+  const caption = relation.split(' · ').join('<br>');
+  return `<${tag} class="company-slide" data-slide${href}><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${caption}</span></${tag}>`;
 }
 const companies = `<section class="companies-section" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
   <div class="rail-heading content-width"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div></div>
@@ -67,7 +63,7 @@ html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
 html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', '');
 html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow"><\/use><\/svg>/g, '');
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
-html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=loop-hover-6">');
+html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=adif-7">');
 html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=loop-hover-6" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');

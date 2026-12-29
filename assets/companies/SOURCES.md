@@ -28,15 +28,9 @@ Company names and logos remain the property of their respective owners. Official
 - **MAPFRE** (`mapfre.svg`): Official red horizontal logo; supplied website version preserved.
 - **INDRA** (`indra.svg`): Current Indra commercial-brand logo from its official Defence website header, also linked by the official Air Traffic and Mobility sites. Original dark teal variant, distinct from the Indra Group lockup. Downloaded 2026-12-28T13:50:17.254680+00:00; byte-for-byte original, with colors, geometry and viewBox preserved. SVG validated as self-contained, with no scripts, event handlers or external rendering references. Brand ownership remains with Indra.
 
-## Unavailable: ADIF
+## ADIF
 
-Official brand page: https://www.adif.es/comunicacion/nuestra-marca
-
-Official logo download linked on that page: https://www.adif.es/documents/20124/811001/Logo%2BAdif.png/bbc1e2e1-75a6-598b-5f61-cd1a71148ba1?download=true&t=1594885737132
-
-The official page and logo endpoint returned HTTP 403 to the downloader. No ADIF asset was saved. The Wikimedia alternative https://commons.wikimedia.org/wiki/File:Adif_wordmark.svg describes itself as a conversion/redraw of another user-drawn image, so it was not substituted for an authentic original.
-
-Final bounded Commons follow-up: checked https://commons.wikimedia.org/wiki/Category:Adif_logos and the wordmark, original PNG/GIF, and icon file pages. The wordmark SVG derives from https://commons.wikimedia.org/wiki/File:Adif_wordmark.png (formerly GIF), whose source is "Own work" and whose author credit says "Dibujado por Panxitofeliz". https://commons.wikimedia.org/wiki/File:Adif_icono.svg is an icon extraction from that same derivative SVG, so it does not establish official-original provenance either. No verified original ADIF SVG was readily available in this search. No asset added; omit the ADIF logo entry rather than reference a missing file. No access-control bypass was attempted during this follow-up.
+`adif.svg` uses the SVG supplied by the portfolio owner from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adif_wordmark.svg). Commons credits Panxitofeliz for the source drawing and Sprak for the SVG conversion, and lists the artwork as PD-textlogo. The ADIF trademark belongs to ADIF.
 
 ## Saved-file SHA-256
 

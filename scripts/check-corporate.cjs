@@ -21,7 +21,10 @@ async function main() {
     assert.equal(await page.locator('.case-study').count(), 6);
     assert.equal(await page.locator('.career-item').count(), 6);
     assert.equal(await page.locator('.technology-slide[data-slide]').count(), 8);
-    assert.equal(await page.locator('.company-slide[data-slide]').count(), 10);
+    assert.equal(await page.locator('.company-slide[data-slide]').count(), 9);
+    const adifSlide = page.locator('.company-slide[data-slide]').filter({ has: page.getByAltText('ADIF', { exact: true }) });
+    assert.equal(await adifSlide.count(), 1);
+    assert.equal(await adifSlide.locator('.company-relation').innerText(), 'Proyecto\nDesarrollo con Java y Spring\nMigración Documentum');
     assert.deepEqual(await page.locator('.company-slide[data-slide] img').evaluateAll(images => images.slice(0, 3).map(image => image.alt)), ['Minsait · Grupo Indra', 'NTT DATA', 'SERBATIC']);
     assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto\s+Desarrollo y mantenimiento/);
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
