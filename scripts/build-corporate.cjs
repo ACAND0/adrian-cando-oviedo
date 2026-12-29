@@ -55,7 +55,7 @@ technologies = technologies.replace('<section ', '<section data-carousel ')
 let html = source.replace(section('sobre'), hero).replace(section('tecnologias'), '');
 html = html.replace(/<div class="domain-strip content-width"[\s\S]*?<\/div><\/div>/, companies + '\n' + technologies);
 html = html.replace('<body>', '<body class="corporate">');
-html = html.replace('>acando<span>.</span></a><nav', '><img class="brand-symbol" src="assets/favicon-corporate.svg?v=document-11" width="36" height="36" alt="">acando<span>.</span></a><nav');
+html = html.replace('>acando<span>.</span></a><nav', '><img class="brand-symbol" src="assets/favicon-corporate.svg?v=document-code-12" width="36" height="36" alt="">acando<span>.</span></a><nav');
 html = html.replace(/<p class="eyebrow">\d{2} \/ /g, '<p class="eyebrow">');
 html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
 html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', '');
@@ -68,10 +68,10 @@ html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-ligh
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');
 html = html.replace('content="#141515"', 'content="#ffffff"');
-html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=document-11" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
-html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png');
+html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=document-code-12" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
+html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=document-code-12');
 html = html.replace(/  <link rel="icon" type="image\/png"[^\n]*\n/g, '');
-html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=document-11').replace('en negro y dorado.', 'en azul y blanco.');
+html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=document-code-12').replace('en negro y dorado.', 'en azul y blanco.');
 html = html.replace('>Volver al inicio ↑</a>', '>Volver al inicio</a>');
 html = html.replace(/<a class="alternative-link"[\s\S]*?<\/a>/g, '');
 html = html.replace('<p>© <span data-year>', '<a class="original-link" href="v1.html">Versión anterior</a><p>© <span data-year>');
