@@ -54,6 +54,7 @@ technologies = technologies.replace('<section ', '<section data-carousel ')
   .replace('Tecnologías<br>y especialidades.', 'Tecnologías que conectan mi trabajo.');
 let html = source.replace(section('sobre'), hero).replace(section('tecnologias'), '');
 html = html.replace(/<div class="domain-strip content-width"[\s\S]*?<\/div><\/div>/, companies + '\n' + technologies);
+html = html.replaceAll('>acando<span>.</span></a>', '>ac.o<span>.</span></a>');
 html = html.replace('<body>', '<body class="corporate">');
 html = html.replace(/<p class="eyebrow">\d{2} \/ /g, '<p class="eyebrow">');
 html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
@@ -61,16 +62,16 @@ html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', 
 html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow"><\/use><\/svg>/g, '');
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
 html = html.replace(/<article>([^<]*<span>2019 — 2020<\/span>[\s\S]*?<h4>MAPFRE · SERBATIC<\/h4>)(<p>[^<]+<\/p>)<\/article>/, '<article id="trayectoria-mapfre">$1<details><summary>Responsabilidades <span aria-hidden="true">+</span></summary><div class="details-body">$2</div></details></article>');
-html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=ac-dot-16">');
+html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=aco-dot-17">');
 html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=career-highlight-15" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');
 html = html.replace('content="#141515"', 'content="#ffffff"');
-html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=ac-dot-16" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
-html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=ac-dot-16');
+html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=aco-dot-17" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
+html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=aco-dot-17');
 html = html.replace(/  <link rel="icon" type="image\/png"[^\n]*\n/g, '');
-html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=ac-dot-16').replace('en negro y dorado.', 'en azul y blanco.');
+html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=aco-dot-17').replace('en negro y dorado.', 'en azul y blanco.');
 html = html.replace('>Volver al inicio ↑</a>', '>Volver al inicio</a>');
 html = html.replace(/<a class="alternative-link"[\s\S]*?<\/a>/g, '');
 html = html.replace('<p>© <span data-year>', '<a class="original-link" href="v1.html">Versión anterior</a><p>© <span data-year>');
