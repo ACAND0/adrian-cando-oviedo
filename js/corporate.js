@@ -1,6 +1,24 @@
 (function () {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a[data-related-case]').forEach(function (link) {
+    const cases = [link.hash.slice(1), link.dataset.relatedCase].map(function (id) {
+      return document.getElementById(id);
+    }).filter(Boolean);
+    let highlightTimer;
+    link.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      window.clearTimeout(highlightTimer);
+      cases.forEach(function (caseStudy) {
+        const details = caseStudy.querySelector('[data-case-details]');
+        if (details) details.open = true;
+        caseStudy.classList.add('is-referenced');
+      });
+      highlightTimer = window.setTimeout(function () {
+        cases.forEach(function (caseStudy) { caseStudy.classList.remove('is-referenced'); });
+      }, 4600);
+    });
+  });
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
     const track = carousel.querySelector('.carousel-track');
     const slides = Array.from(track.querySelectorAll('[data-slide]'));

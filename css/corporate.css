@@ -141,6 +141,8 @@ h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.15; }
 .expertise-note p { font-size: 1rem; }
 .case-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
 .case-study { padding-block: 32px; min-width: 0; }
+.case-study:is(#caso-adif, #caso-adif-desarrollo) { transition: background-color 750ms ease; }
+.case-study.is-referenced { background-color: #edf4ff; }
 .case-study:first-child { grid-column: 1/-1; padding: 38px; background: linear-gradient(115deg,#073b9a,#071c51); color: #fff; border: 0; margin-bottom: 24px; border-radius: 12px; }
 .case-heading { display: block; }
 .case-heading .eyebrow { font-size: .875rem; margin-bottom: 12px; }
