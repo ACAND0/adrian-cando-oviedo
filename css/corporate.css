@@ -143,20 +143,28 @@ h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.15; }
 .case-study { padding-block: 32px; min-width: 0; }
 :is(.case-study, .career-item, #trayectoria-mapfre) { position: relative; isolation: isolate; }
 :is(.case-study, .career-item, #trayectoria-mapfre)::before {
+  --highlight-bleed: 20px;
+  --highlight-fade: 26px;
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 2px calc(-1 * var(--highlight-bleed));
   z-index: -1;
   pointer-events: none;
-  border-radius: 22px;
+  border-radius: 30px;
   background: #dceaff;
-  mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent),
-    linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--highlight-fade), #000 calc(100% - var(--highlight-fade)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--highlight-fade), #000 calc(100% - var(--highlight-fade)), transparent);
   mask-composite: intersect;
   opacity: 0;
   transition: opacity 750ms ease;
 }
 :is(.case-study, .career-item, #trayectoria-mapfre).is-referenced::before { opacity: .58; }
+@media (max-width: 800px) {
+  :is(.case-study, .career-item, #trayectoria-mapfre)::before {
+    --highlight-bleed: 12px;
+    --highlight-fade: 18px;
+  }
+}
 .case-study:first-child { grid-column: 1/-1; padding: 38px; background: linear-gradient(115deg,#073b9a,#071c51); color: #fff; border: 0; margin-bottom: 24px; border-radius: 12px; }
 .case-heading { display: block; }
 .case-heading .eyebrow { font-size: .875rem; margin-bottom: 12px; }
