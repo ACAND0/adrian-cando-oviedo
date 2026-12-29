@@ -69,8 +69,7 @@ async function main() {
       assert.deepEqual(actual, selector === '.case-study' ? expected.map(text => text.replace(/^\d{2}/, '')) : expected);
     }
     await original.close();
-    assert.equal(await page.locator('a[href="v1.html"]').count(), 1);
-    assert.equal(await page.locator('footer a[href="v1.html"]').count(), 1);
+    assert.equal(await page.locator('a[href="v1.html"]').count(), 0);
 
     const companyTrack = page.locator('#company-track');
     await companyTrack.scrollIntoViewIfNeeded();

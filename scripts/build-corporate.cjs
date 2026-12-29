@@ -67,13 +67,12 @@ html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-ligh
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');
 html = html.replace('content="#141515"', 'content="#ffffff"');
-html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=ac-o-white-21" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
-html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=ac-o-white-21');
+html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=aco-compact-22" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
+html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=aco-compact-22');
 html = html.replace(/  <link rel="icon" type="image\/png"[^\n]*\n/g, '');
 html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=aco-dark-18').replace('en negro y dorado.', 'en azul y blanco.');
 html = html.replace('>Volver al inicio ↑</a>', '>Volver al inicio</a>');
 html = html.replace(/<a class="alternative-link"[\s\S]*?<\/a>/g, '');
-html = html.replace('<p>© <span data-year>', '<a class="original-link" href="v1.html">Versión anterior</a><p>© <span data-year>');
-html = html.replace('>acando<span>.</span></a><a class="original-link"', '>ac.o<span>.</span></a><a class="original-link"');
+html = html.replace('href="#sobre">acando<span>.</span></a><p>©', 'href="#sobre">ac.o<span>.</span></a><p>©');
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('Built the corporate index.html from the content in v1.html.');
