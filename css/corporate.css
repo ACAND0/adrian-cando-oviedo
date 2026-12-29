@@ -72,9 +72,11 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .rail-heading h2 { font-size: 1.5rem; letter-spacing: -.03em; margin-top: 7px; }
 .company-track { display: flex; gap: 0; }
 .company-slide { flex: 0 0 224px; min-width: 0; border-right: 1px solid #e3e9f2; padding: 4px 24px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
-.company-slide:hover { background: #f4f8ff; }
+.company-slide:hover, .company-slide.is-hovered { background: #f4f8ff; }
+.company-track.has-copy-link { cursor: pointer; }
 .company-logo { height: 60px; width: 100%; display: grid; place-items: center; }
 .company-logo img { display: block; max-width: 160px; max-height: 54px; width: 100%; height: auto; object-fit: contain; }
+.company-wordmark { color: #193357; font-size: 1.65rem; font-weight: 700; }
 .company-relation { font-size: .8125rem; color: #53637b; }
 .rail-note { font-size: .8125rem; color: #56657a; margin-top: 22px; }
 .rail-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }

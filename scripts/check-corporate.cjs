@@ -21,7 +21,7 @@ async function main() {
     assert.equal(await page.locator('.case-study').count(), 6);
     assert.equal(await page.locator('.career-item').count(), 6);
     assert.equal(await page.locator('.technology-slide[data-slide]').count(), 8);
-    assert.equal(await page.locator('.company-slide[data-slide]').count(), 8);
+    assert.equal(await page.locator('.company-slide[data-slide]').count(), 10);
     assert.deepEqual(await page.locator('.company-slide[data-slide] img').evaluateAll(images => images.slice(0, 3).map(image => image.alt)), ['Minsait · Grupo Indra', 'NTT DATA', 'SERBATIC']);
     assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto\s+Desarrollo y mantenimiento/);
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
@@ -40,6 +40,21 @@ async function main() {
     await original.close();
     assert.equal(await page.locator('a[href="v1.html"]').count(), 1);
     assert.equal(await page.locator('footer a[href="v1.html"]').count(), 1);
+
+    const companyTrack = page.locator('#company-track');
+    await companyTrack.scrollIntoViewIfNeeded();
+    await companyTrack.evaluate(el => {
+      const copy = el.querySelector('[data-carousel-copy]');
+      el.scrollLeft = copy.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    });
+    const repeatedMinsait = page.locator('#company-track [data-carousel-copy][data-source-index="0"]').first();
+    const copyBox = await repeatedMinsait.boundingBox();
+    await page.mouse.move(copyBox.x + copyBox.width / 2, copyBox.y + copyBox.height / 2);
+    assert.equal(await repeatedMinsait.evaluate(el => el.classList.contains('is-hovered')), true, 'Repeated logos must respond to hover');
+    assert.equal(await companyTrack.evaluate(el => getComputedStyle(el).cursor), 'pointer');
+    await page.mouse.click(copyBox.x + copyBox.width / 2, copyBox.y + copyBox.height / 2);
+    assert.equal(await page.locator('#trayectoria-minsait details').evaluate(el => el.open), true, 'Repeated logos must open the original experience');
+    await page.mouse.move(1, 1);
 
     await page.locator('#profile-slides').focus();
     await page.keyboard.press('ArrowRight');

@@ -47,6 +47,8 @@ versión anterior en `v1.html`, que permite regresar al perfil principal.
   también se pausa con el puntero. Se puede recorrer con flechas, Inicio/Fin y gestos; Espacio permite
   pausar desde el teclado. Se respeta la preferencia de movimiento reducido.
   Las copias del bucle quedan ocultas a lectores de pantalla y fuera del foco.
+  El hover y el clic de las copias se gestionan desde la cinta, enlazando a la
+  misma experiencia que el elemento original también después de cada vuelta.
   Se añaden las repeticiones necesarias para evitar huecos también en pantallas 4K.
 - Se incorpora INDRA como «Proyecto · Desarrollo y mantenimiento», con su
   logotipo oficial. No se asignan fechas, tecnologías ni resultados no facilitados.

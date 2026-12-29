@@ -32,6 +32,26 @@
     let position = 0;
     let loopWidth = 0;
     const copies = [];
+    let pointer = null;
+    let hoveredCopy = null;
+
+    function copyAt(x, y) {
+      return copies.find(function (copy) {
+        if (!copy.classList.contains('company-slide')) return false;
+        const bounds = copy.getBoundingClientRect();
+        return x >= bounds.left && x < bounds.right && y >= bounds.top && y < bounds.bottom;
+      });
+    }
+    function updateCopyHover() {
+      const current = pointer ? copyAt(pointer.x, pointer.y) : null;
+      if (hoveredCopy !== current) {
+        if (hoveredCopy) hoveredCopy.classList.remove('is-hovered');
+        if (current) current.classList.add('is-hovered');
+        hoveredCopy = current;
+      }
+      const source = current && slides[Number(current.dataset.sourceIndex)];
+      track.classList.toggle('has-copy-link', Boolean(source && source.matches('a[href]')));
+    }
 
     function offset(slide) {
       return slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
@@ -48,6 +68,7 @@
       const copy = slide.cloneNode(true);
       copy.removeAttribute('data-slide');
       copy.setAttribute('data-carousel-copy', '');
+      copy.dataset.sourceIndex = String(slides.indexOf(slide));
       copy.setAttribute('aria-hidden', 'true');
       copy.inert = true;
       copy.querySelectorAll('[id]').forEach(function (element) {
@@ -98,6 +119,7 @@
       position += elapsed * 0.042;
       if (loopWidth > 0) position %= loopWidth;
       track.scrollLeft = position;
+      updateCopyHover();
       frame = requestAnimationFrame(tick);
     }
     function syncMotion() {
@@ -140,12 +162,31 @@
       if (event.key === 'End') go(slides.length - 1);
     });
     track.addEventListener('scroll', function () {
-      if (!hero) return;
+      if (!hero) { updateCopyHover(); return; }
       const closest = slides.reduce(function (current, slide, index) {
         return Math.abs(offset(slide) - track.scrollLeft) < Math.abs(offset(slides[current]) - track.scrollLeft) ? index : current;
       }, 0);
       if (closest !== active) selectHero(closest);
     }, { passive: true });
+    if (!hero) {
+      track.addEventListener('pointermove', function (event) {
+        pointer = { x: event.clientX, y: event.clientY };
+        updateCopyHover();
+      }, { passive: true });
+      track.addEventListener('pointerleave', function () {
+        pointer = null;
+        updateCopyHover();
+      }, { passive: true });
+      track.addEventListener('click', function (event) {
+        if (!event.isTrusted) return;
+        const copy = copyAt(event.clientX, event.clientY);
+        const source = copy && slides[Number(copy.dataset.sourceIndex)];
+        if (!source || !source.matches('a[href]')) return;
+        event.preventDefault();
+        if (event.ctrlKey || event.metaKey) window.open(source.href, '_blank', 'noopener');
+        else source.click();
+      });
+    }
     if (hero) {
       track.addEventListener('mouseenter', function () { hovered = true; syncMotion(); });
       track.addEventListener('mouseleave', function () { hovered = false; syncMotion(); });
