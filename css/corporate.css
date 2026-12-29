@@ -22,7 +22,7 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .utility-bar a { color: #124bb8; text-decoration: underline; }
 .site-header { min-height: 85px; background: #fffffff5; border-color: #e0e6ef; gap: 36px; }
 .brand { display: inline-block; font-size: 1.75rem; letter-spacing: -.2em; white-space: nowrap; padding-inline-end: .2em; }
-.brand span { color: #0755e9; }
+.brand span { color: inherit; }
 .site-nav { gap: 28px; }
 .site-nav a { font-size: .9375rem; color: #24354e; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--accent); }
