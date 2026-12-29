@@ -22,8 +22,7 @@ a, button { transition: color 160ms ease, background 160ms ease, border-color 16
 .utility-bar a { color: #124bb8; text-decoration: underline; }
 .site-header { min-height: 85px; background: #fffffff5; border-color: #e0e6ef; gap: 36px; }
 .brand { display: inline-flex; gap: 7px; align-items: center; font-size: 1.75rem; letter-spacing: -.08em; }
-.brand span:not(.brand-symbol) { margin-left: -6px; }
-.brand .brand-symbol { display: block; width: 36px; height: 36px; flex: none; }
+.brand span { margin-left: -6px; color: #0755e9; }
 .site-nav { gap: 28px; }
 .site-nav a { font-size: .9375rem; color: #24354e; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--accent); }
@@ -255,7 +254,6 @@ details > summary { font-size: .9375rem; color: #214774; }
   .utility-bar { display: none; }
   .site-header { min-height: 100px; }
   .brand { font-size: 1.5rem; }
-  .brand .brand-symbol { width: 32px; height: 32px; }
   .header-contact { min-height: 38px; padding: 5px 15px; }
   .site-nav a { font-size: .8125rem; }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 25px; padding-block: 34px 22px; }
