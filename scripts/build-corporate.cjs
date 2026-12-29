@@ -70,7 +70,7 @@ html = html.replace('content="#141515"', 'content="#ffffff"');
 html = html.replace('href="favicon.ico?v=profile"', 'href="assets/favicon-corporate.svg?v=aco-compact-22" type="image/svg+xml"').replace('sizes="16x16 32x32 48x48 256x256"', 'sizes="any"');
 html = html.replace('assets/apple-touch-icon.png?v=profile', 'assets/apple-touch-corporate.png?v=aco-compact-22');
 html = html.replace(/  <link rel="icon" type="image\/png"[^\n]*\n/g, '');
-html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=aco-dark-18').replace('en negro y dorado.', 'en azul y blanco.');
+html = html.replaceAll('assets/og-profile.png', 'assets/og-corporate.png?v=linkedin-23').replace('en negro y dorado.', 'en azul y blanco.');
 html = html.replace('>Volver al inicio ↑</a>', '>Volver al inicio</a>');
 html = html.replace(/<a class="alternative-link"[\s\S]*?<\/a>/g, '');
 html = html.replace('href="#sobre">acando<span>.</span></a><p>©', 'href="#sobre">ac.o<span>.</span></a><p>©');
