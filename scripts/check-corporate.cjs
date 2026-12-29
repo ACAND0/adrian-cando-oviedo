@@ -111,6 +111,12 @@ async function main() {
     await page.locator('[data-solution="integrar"]').click();
     await page.locator('#solucion-integrar .text-link').click();
     assert.equal(await page.locator('#caso-adif-desarrollo details').evaluate(el => el.open), true);
+    await page.locator('#caso-adif-desarrollo a[href="#trayectoria-adif-desarrollo"]').click();
+    await page.waitForURL(/#trayectoria-adif-desarrollo$/);
+    const careerHighlight = page.locator('.is-referenced');
+    assert.deepEqual(await careerHighlight.evaluateAll(cards => cards.map(card => card.id)), ['trayectoria-adif-desarrollo']);
+    assert.equal(await page.locator('#trayectoria-adif-desarrollo details').evaluate(el => el.open), true);
+    await careerHighlight.waitFor({ state: 'detached' });
     await page.locator('.project-preview').first().click();
     assert.equal(await page.locator('dialog').evaluate(el => el.open), true);
     await page.keyboard.press('Escape');

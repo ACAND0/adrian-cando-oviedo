@@ -63,7 +63,7 @@ html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
 html = html.replace(/<article>([^<]*<span>2019 — 2020<\/span>[\s\S]*?<h4>MAPFRE · SERBATIC<\/h4>)(<p>[^<]+<\/p>)<\/article>/, '<article id="trayectoria-mapfre">$1<details><summary>Responsabilidades <span aria-hidden="true">+</span></summary><div class="details-body">$2</div></details></article>');
 html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=highlight-space-13">');
-html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=company-cases-9" defer></script>');
+html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=career-highlight-15" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');

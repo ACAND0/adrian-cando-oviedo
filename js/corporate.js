@@ -3,15 +3,17 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const experienceCards = Array.from(document.querySelectorAll('.case-study, .career-item, #trayectoria-mapfre'));
   let highlightTimer;
-  document.querySelectorAll('#company-track a[data-slide]').forEach(function (link) {
-    const targets = new Set([link.hash.slice(1), ...link.dataset.relatedCases.split(' ')]);
+  document.querySelectorAll('#company-track a[data-slide], .case-study .text-link[href^="#trayectoria-"]').forEach(function (link) {
+    const fromCompanyTrack = link.hasAttribute('data-slide');
+    const related = link.dataset.relatedCases || '';
+    const targets = new Set([link.hash.slice(1), ...related.split(' ').filter(Boolean)]);
     link.addEventListener('click', function (event) {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       window.clearTimeout(highlightTimer);
       experienceCards.forEach(function (card) {
         const selected = targets.has(card.id);
         const details = card.querySelector('details');
-        if (details) details.open = selected;
+        if (details && (fromCompanyTrack || selected)) details.open = selected;
         card.classList.toggle('is-referenced', selected);
       });
       highlightTimer = window.setTimeout(function () {
