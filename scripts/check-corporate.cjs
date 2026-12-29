@@ -24,16 +24,31 @@ async function main() {
     assert.equal(await page.locator('.company-slide[data-slide]').count(), 9);
     const adifSlide = page.locator('.company-slide[data-slide]').filter({ has: page.getByAltText('ADIF', { exact: true }) });
     assert.equal(await adifSlide.count(), 1);
-    assert.equal(await adifSlide.locator('.company-relation').innerText(), 'Proyecto\nDesarrollo con Java y Spring\nMigración Documentum');
+    assert.equal(await adifSlide.locator('.company-relation').innerText(), 'Proyectos\nDesarrollo con Java y Spring\nMigración Documentum');
     await adifSlide.click();
     await page.waitForURL(/#caso-adif$/);
     for (const id of ['caso-adif', 'caso-adif-desarrollo']) {
       const card = page.locator('#' + id);
       assert.equal(await card.locator('details').evaluate(details => details.open), true);
-      assert.equal(await card.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(237, 244, 255)');
+      assert.equal(await card.evaluate(el => getComputedStyle(el, '::before').opacity), '0.58');
     }
     await page.waitForFunction(() => !document.querySelector('.case-study.is-referenced'));
-    await page.locator('#caso-adif-desarrollo details').evaluate(details => { details.open = false; });
+    for (const [name, ids] of [
+      ['Repsol', ['caso-repsol']],
+      ['NTT DATA', ['trayectoria-repsol', 'trayectoria-adif-migracion', 'trayectoria-adif-desarrollo']],
+      ['SERBATIC', ['trayectoria-ferrovial', 'trayectoria-acciona', 'trayectoria-mapfre']],
+      ['MAPFRE', ['trayectoria-mapfre']],
+      ['INDRA', ['caso-minsait', 'trayectoria-minsait']],
+      ['Minsait · Grupo Indra', ['trayectoria-minsait']],
+      ['Ferrovial', ['caso-ferrovial']],
+      ['ACCIONA', ['caso-acciona']]
+    ]) {
+      await page.locator('.company-slide[data-slide]').filter({ has: page.getByAltText(name, { exact: true }) }).click();
+      const open = await page.locator('.case-study > details[open], .career-copy > details[open], #trayectoria-mapfre > details[open]').evaluateAll(details => details.map(el => el.closest('article').id));
+      const highlighted = await page.locator('.is-referenced').evaluateAll(cards => cards.map(el => el.id));
+      assert.deepEqual(open.sort(), ids.slice().sort(), name);
+      assert.deepEqual(highlighted.sort(), ids.slice().sort(), name);
+    }
     assert.deepEqual(await page.locator('.company-slide[data-slide] img').evaluateAll(images => images.slice(0, 3).map(image => image.alt)), ['Minsait · Grupo Indra', 'NTT DATA', 'SERBATIC']);
     assert.match(await page.locator('.company-slide[data-slide]').filter({ has: page.locator('img[alt="INDRA"]') }).innerText(), /Proyecto\s+Desarrollo y mantenimiento/);
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
@@ -44,7 +59,11 @@ async function main() {
     const original = await context.newPage();
     await original.goto(new URL('v1.html', url).href, { waitUntil: 'domcontentloaded' });
     for (const selector of ['.case-study', '.career-item', '.earlier-grid', '.education-body']) {
-      const read = els => els.map(el => el.textContent.replace(/\s+/g, ' ').trim());
+      const read = els => els.map(el => {
+        const copy = el.cloneNode(true);
+        copy.querySelector('#trayectoria-mapfre summary')?.remove();
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      });
       const expected = await original.locator(selector).evaluateAll(read);
       const actual = await page.locator(selector).evaluateAll(read);
       assert.deepEqual(actual, selector === '.case-study' ? expected.map(text => text.replace(/^\d{2}/, '')) : expected);

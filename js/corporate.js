@@ -1,21 +1,21 @@
 (function () {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('a[data-related-case]').forEach(function (link) {
-    const cases = [link.hash.slice(1), link.dataset.relatedCase].map(function (id) {
-      return document.getElementById(id);
-    }).filter(Boolean);
-    let highlightTimer;
+  const experienceCards = Array.from(document.querySelectorAll('.case-study, .career-item, #trayectoria-mapfre'));
+  let highlightTimer;
+  document.querySelectorAll('#company-track a[data-slide]').forEach(function (link) {
+    const targets = new Set([link.hash.slice(1), ...link.dataset.relatedCases.split(' ')]);
     link.addEventListener('click', function (event) {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       window.clearTimeout(highlightTimer);
-      cases.forEach(function (caseStudy) {
-        const details = caseStudy.querySelector('[data-case-details]');
-        if (details) details.open = true;
-        caseStudy.classList.add('is-referenced');
+      experienceCards.forEach(function (card) {
+        const selected = targets.has(card.id);
+        const details = card.querySelector('details');
+        if (details) details.open = selected;
+        card.classList.toggle('is-referenced', selected);
       });
       highlightTimer = window.setTimeout(function () {
-        cases.forEach(function (caseStudy) { caseStudy.classList.remove('is-referenced'); });
+        experienceCards.forEach(function (card) { card.classList.remove('is-referenced'); });
       }, 4600);
     });
   });

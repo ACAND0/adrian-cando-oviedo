@@ -25,21 +25,18 @@ const hero = `<section class="hero corporate-hero" id="sobre" aria-labelledby="h
 </section>`;
 const companyData = [
   ['minsait', 'Minsait · Grupo Indra', 'Empresa · Etapa actual', 'trayectoria-minsait'],
-  ['ntt-data', 'NTT DATA', 'Empresa · Desarrollo y análisis', 'trayectoria-adif-desarrollo'],
-  ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial'],
-  ['indra', 'INDRA', 'Proyecto · Desarrollo y mantenimiento', null],
-  ['adif', 'ADIF', 'Proyecto · Desarrollo con Java y Spring · Migración Documentum', 'caso-adif', 'caso-adif-desarrollo'],
+  ['ntt-data', 'NTT DATA', 'Empresa · Desarrollo y análisis', 'trayectoria-repsol', 'trayectoria-adif-migracion', 'trayectoria-adif-desarrollo'],
+  ['serbatic', 'SERBATIC', 'Empresa · Desarrollo', 'trayectoria-ferrovial', 'trayectoria-acciona', 'trayectoria-mapfre'],
+  ['indra', 'INDRA', 'Proyecto · Desarrollo y mantenimiento', 'caso-minsait', 'trayectoria-minsait'],
+  ['adif', 'ADIF', 'Proyectos · Desarrollo con Java y Spring · Migración Documentum', 'caso-adif', 'caso-adif-desarrollo'],
   ['repsol', 'Repsol', 'Proyecto · Estrategia ECM', 'caso-repsol'],
   ['ferrovial', 'Ferrovial', 'Proyecto · Exportación documental', 'caso-ferrovial'],
   ['acciona', 'ACCIONA', 'Proyecto · Aplicaciones D2', 'caso-acciona'],
-  ['mapfre', 'MAPFRE', 'Proyecto · Aplicaciones Java', 'etapas-anteriores']
+  ['mapfre', 'MAPFRE', 'Proyecto · Aplicaciones Java', 'trayectoria-mapfre']
 ];
-function companySlide([id, name, relation, target, secondCase]) {
-  const tag = target ? 'a' : 'div';
-  const href = target ? ` href="#${target}"` : '';
+function companySlide([id, name, relation, target, ...related]) {
   const caption = relation.split(' · ').join('<br>');
-  const relatedCase = secondCase ? ` data-related-case="${secondCase}"` : '';
-  return `<${tag} class="company-slide" data-slide${href}${relatedCase}><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${caption}</span></${tag}>`;
+  return `<a class="company-slide" data-slide href="#${target}" data-related-cases="${related.join(' ')}"><span class="company-logo"><img src="assets/companies/${id}.svg" width="180" height="60" alt="${name}" loading="lazy" decoding="async"></span><span class="company-relation">${caption}</span></a>`;
 }
 const companies = `<section class="companies-section" data-carousel data-auto-rotate aria-labelledby="companies-title" aria-roledescription="carrusel">
   <div class="rail-heading content-width"><div><p class="eyebrow">Un recorrido en entornos empresariales</p><h2 id="companies-title">Empresas y proyectos de mi trayectoria</h2></div></div>
@@ -64,8 +61,9 @@ html = html.replace(/<span class="case-number">\d+<\/span>/g, '');
 html = html.replaceAll('<span class="map-arrow" aria-hidden="true">↗</span>', '');
 html = html.replaceAll(/<svg class="icon" aria-hidden="true"><use href="#i-arrow"><\/use><\/svg>/g, '');
 html = html.replace('<div class="earlier">', '<div class="earlier" id="etapas-anteriores">');
-html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=adif-cases-8">');
-html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=adif-cases-8" defer></script>');
+html = html.replace(/<article>([^<]*<span>2019 — 2020<\/span>[\s\S]*?<h4>MAPFRE · SERBATIC<\/h4>)(<p>[^<]+<\/p>)<\/article>/, '<article id="trayectoria-mapfre">$1<details><summary>Responsabilidades <span aria-hidden="true">+</span></summary><div class="details-body">$2</div></details></article>');
+html = html.replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/corporate.css?v=company-cases-9">');
+html = html.replace('<script src="js/main.js" defer></script>', '<script src="js/main.js" defer></script>\n  <script src="js/corporate.js?v=company-cases-9" defer></script>');
 html = html.replace('assets/technologies/dfc.svg', 'assets/technologies/dfc-light.svg');
 html = html.replace('<title>Adrián Cando Oviedo · Senior Documentum Consultant · Versión anterior</title>', '<title>Adrián Cando Oviedo · Senior Documentum Consultant</title>');
 html = html.replaceAll('https://acand0.github.io/adrian-cando-oviedo/v1.html"', 'https://acand0.github.io/adrian-cando-oviedo/"');
